@@ -1,0 +1,1075 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B2680B21-9C9E-4564-831B-EC04D11C6FDE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EMR.BusinessManager</RootNamespace>
+    <AssemblyName>EMR.BusinessManager</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Aspose.Cells">
+      <HintPath>..\..\..\RELEASE\Library packages\Aspose.Cells\Aspose.Cells.dll</HintPath>
+    </Reference>
+    <Reference Include="Aspose.Pdf">
+      <HintPath>..\..\..\RELEASE\Library packages\Aspose.Total for .NET July 2019\Aspose.Pdf.11.1.1\lib\net40-client\Aspose.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper">
+      <HintPath>..\packages\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="BVTimHN, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\BVTimHN\BVTimHN.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Backend.MANAGER">
+      <HintPath>..\..\..\RELEASE\Inventec.Backend\Inventec.Backend.MANAGER\Inventec.Backend.MANAGER.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.DateTime">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.DateTime\Inventec.Common.DateTime.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Logging">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Logging\Inventec.Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Mail">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Mail\Inventec.Common.Mail.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Repository, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Repository\Inventec.Common.Repository.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.SignFile, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.SignFile\Inventec.Common.SignFile.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.String, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.String\Inventec.Common.String.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.TypeConvert, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.TypeConvert\Inventec.Common.TypeConvert.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.WebApiClient">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.WebApiClient\Inventec.Common.WebApiClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Core">
+      <HintPath>..\..\..\RELEASE\Inventec.Core\Inventec.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Fss.Client">
+      <HintPath>..\..\..\RELEASE\Inventec.Fss.Client\Inventec.Fss.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Fss.Utility">
+      <HintPath>..\..\..\RELEASE\Inventec.Fss.Client\Inventec.Fss.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Sign.Bkavca">
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\Inventec.Sign.Bkavca\Inventec.Sign.Bkavca.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Sign.EasySignca, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\Inventec.Sign.EasySignca\Inventec.Sign.EasySignca.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Sign.SimCa.Viettel">
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\Inventec.Sign.SimCa.Viettel\Inventec.Sign.SimCa.Viettel.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Sign.VGCA">
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\Inventec.Sign.VGCA\Inventec.Sign.VGCA.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Sign.ViettelCa">
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\Inventec.Sign.ViettelCa\Inventec.Sign.ViettelCa.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Sign.VinHsmca">
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\Inventec.Sign.VinHsmca\Inventec.Sign.VinHsmca.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Token.ResourceSystem, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Token\Inventec.Token.ResourceSystem\Inventec.Token.ResourceSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.3.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Library packages\itextsharp\5.5.3.0\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\EMR.API\lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SDA.EFMODEL">
+      <HintPath>..\..\..\RELEASE\SDA\SDA.EFMODEL.dll</HintPath>
+    </Reference>
+    <Reference Include="SDA.Filter">
+      <HintPath>..\..\..\RELEASE\SDA\SDA.Filter.dll</HintPath>
+    </Reference>
+    <Reference Include="SDA.SDO">
+      <HintPath>..\..\..\RELEASE\SDA\SDA.SDO.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.0.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessBO\Create.cs" />
+    <Compile Include="BusinessBO\Delete.cs" />
+    <Compile Include="BusinessBO\BusinessBusinessObject.cs" />
+    <Compile Include="BusinessBO\BusinessBusinessObjectPlus.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\ChangeLock\Lock\EmrBusinessLockBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\ChangeLock\Lock\EmrBusinessLockBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\ChangeLock\Lock\EmrBusinessLockFactory.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\ChangeLock\Unlock\EmrBusinessUnlockBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\ChangeLock\Unlock\EmrBusinessUnlockBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\ChangeLock\Unlock\EmrBusinessUnlockFactory.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\CreateBySDO\EmrBusinessCreateBySdoBehaviorSDO.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\CreateBySDO\EmrBusinessCreateBySdoFactory.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Create\EmrBusinessCreateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Create\EmrBusinessCreateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Create\EmrBusinessCreateFactory.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Delete\EmrBusinessDeleteBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Delete\EmrBusinessDeleteBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Delete\EmrBusinessDeleteFactory.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Truncate\EmrBusinessTruncateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Truncate\EmrBusinessTruncateBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Truncate\EmrBusinessTruncateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Truncate\EmrBusinessTruncateBehaviorListId.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Truncate\EmrBusinessTruncateFactory.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Update\EmrBusinessUpdateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Update\EmrBusinessUpdateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrBusiness\Update\EmrBusinessUpdateFactory.cs" />
+    <Compile Include="BusinessBO\EmrFlow\ChangeLock\Lock\EmrFlowLockBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\ChangeLock\Lock\EmrFlowLockBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrFlow\ChangeLock\Lock\EmrFlowLockFactory.cs" />
+    <Compile Include="BusinessBO\EmrFlow\ChangeLock\Unlock\EmrFlowUnlockBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\ChangeLock\Unlock\EmrFlowUnlockBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrFlow\ChangeLock\Unlock\EmrFlowUnlockFactory.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Create\EmrFlowCreateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Create\EmrFlowCreateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Create\EmrFlowCreateFactory.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Create\EmrFlowCreateBehaviorSDO.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Delete\EmrFlowDeleteBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Delete\EmrFlowDeleteBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Delete\EmrFlowDeleteFactory.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Truncate\EmrFlowTruncateBehaviorEv.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BusinessBO\EmrFlow\Truncate\EmrFlowTruncateBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Truncate\EmrFlowTruncateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Truncate\EmrFlowTruncateBehaviorListId.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Truncate\EmrFlowTruncateFactory.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Update\EmrFlowUpdateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Update\EmrFlowUpdateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Update\EmrFlowUpdateBehaviorSDO.cs" />
+    <Compile Include="BusinessBO\EmrFlow\Update\EmrFlowUpdateFactory.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\ChangeLock\Lock\EmrSignerFlowLockBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\ChangeLock\Lock\EmrSignerFlowLockBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\ChangeLock\Lock\EmrSignerFlowLockFactory.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\ChangeLock\Unlock\EmrSignerFlowUnlockBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\ChangeLock\Unlock\EmrSignerFlowUnlockBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\ChangeLock\Unlock\EmrSignerFlowUnlockFactory.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Create\EmrSignerFlowCreateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Create\EmrSignerFlowCreateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Create\EmrSignerFlowCreateFactory.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Delete\EmrSignerFlowDeleteBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Delete\EmrSignerFlowDeleteBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Delete\EmrSignerFlowDeleteFactory.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Truncate\EmrSignerFlowTruncateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Truncate\EmrSignerFlowTruncateBehaviorId.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Truncate\EmrSignerFlowTruncateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Truncate\EmrSignerFlowTruncateBehaviorListId.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Truncate\EmrSignerFlowTruncateFactory.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Update\EmrSignerFlowUpdateBehaviorEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Update\EmrSignerFlowUpdateBehaviorListEv.cs" />
+    <Compile Include="BusinessBO\EmrSignerFlow\Update\EmrSignerFlowUpdateFactory.cs" />
+    <Compile Include="BusinessBO\Lock.cs" />
+    <Compile Include="BusinessBO\Truncate.cs" />
+    <Compile Include="BusinessBO\TypeCollection.cs" />
+    <Compile Include="BusinessBO\Unlock.cs" />
+    <Compile Include="BusinessBO\Update.cs" />
+    <Compile Include="ConfigBO\ConfigBusinessObject.cs" />
+    <Compile Include="ConfigBO\ConfigBusinessObjectPlus.cs" />
+    <Compile Include="ConfigBO\Create.cs" />
+    <Compile Include="ConfigBO\Delete.cs" />
+    <Compile Include="ConfigBO\EmrConfig\ChangeLock\Lock\EmrConfigLockBehaviorEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\ChangeLock\Lock\EmrConfigLockBehaviorId.cs" />
+    <Compile Include="ConfigBO\EmrConfig\ChangeLock\Lock\EmrConfigLockFactory.cs" />
+    <Compile Include="ConfigBO\EmrConfig\ChangeLock\Unlock\EmrConfigUnlockBehaviorEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\ChangeLock\Unlock\EmrConfigUnlockBehaviorId.cs" />
+    <Compile Include="ConfigBO\EmrConfig\ChangeLock\Unlock\EmrConfigUnlockFactory.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Create\EmrConfigCreateBehaviorEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Create\EmrConfigCreateBehaviorListEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Create\EmrConfigCreateFactory.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Delete\EmrConfigDeleteBehaviorEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Delete\EmrConfigDeleteBehaviorListEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Delete\EmrConfigDeleteFactory.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Truncate\EmrConfigTruncateBehaviorEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Truncate\EmrConfigTruncateBehaviorId.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Truncate\EmrConfigTruncateBehaviorListEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Truncate\EmrConfigTruncateBehaviorListId.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Truncate\EmrConfigTruncateFactory.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Update\EmrConfigUpdateBehaviorEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Update\EmrConfigUpdateBehaviorListEv.cs" />
+    <Compile Include="ConfigBO\EmrConfig\Update\EmrConfigUpdateFactory.cs" />
+    <Compile Include="ConfigBO\Lock.cs" />
+    <Compile Include="ConfigBO\Truncate.cs" />
+    <Compile Include="ConfigBO\TypeCollection.cs" />
+    <Compile Include="ConfigBO\Unlock.cs" />
+    <Compile Include="ConfigBO\Update.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Create\EmrDocumentCreateHashDataBehaviorTDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\EmrDocumentUpdatePatientSignBehavior.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\ChangeLock\Lock\EmrMediaDocTypeLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\ChangeLock\Lock\EmrMediaDocTypeLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\ChangeLock\Lock\EmrMediaDocTypeLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\ChangeLock\Unlock\EmrMediaDocTypeUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\ChangeLock\Unlock\EmrMediaDocTypeUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\ChangeLock\Unlock\EmrMediaDocTypeUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Create\EmrMediaDocTypeCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Create\EmrMediaDocTypeCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Create\EmrMediaDocTypeCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Delete\EmrMediaDocTypeDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Delete\EmrMediaDocTypeDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Delete\EmrMediaDocTypeDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Truncate\EmrMediaDocTypeTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Truncate\EmrMediaDocTypeTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Truncate\EmrMediaDocTypeTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Truncate\EmrMediaDocTypeTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Truncate\EmrMediaDocTypeTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Update\EmrMediaDocTypeUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Update\EmrMediaDocTypeUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrMediaDocType\Update\EmrMediaDocTypeUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Create\EmrSignerAuthTokenCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Create\EmrSignerAuthTokenCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Create\EmrSignerAuthTokenCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Delete\EmrSignerAuthTokenDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Delete\EmrSignerAuthTokenDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Delete\EmrSignerAuthTokenDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Update\EmrSignerAuthTokenUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Update\EmrSignerAuthTokenUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSignerAuthToken\Update\EmrSignerAuthTokenUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\GetSignPosition\EmrSignGetPositionByDocumentBehavior.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignPdf\EmrSignXmlBhytBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignXml09Bh\Xml09BHHsmSigner.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignXml09Bh\EmrSignXml09BhBehaviorSDO.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\Create.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRuleBusinessObject.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\ChangeLock\Lock\EmrDocumentPairRuleLockBehaviorEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\ChangeLock\Lock\EmrDocumentPairRuleLockBehaviorId.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\ChangeLock\Lock\EmrDocumentPairRuleLockFactory.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\ChangeLock\Unlock\EmrDocumentPairRuleUnlockBehaviorEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\ChangeLock\Unlock\EmrDocumentPairRuleUnlockBehaviorId.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\ChangeLock\Unlock\EmrDocumentPairRuleUnlockFactory.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Create\EmrDocumentPairRuleCreateBehaviorEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Create\EmrDocumentPairRuleCreateBehaviorListEv.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Create\EmrDocumentPairRuleCreateFactory.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Delete\EmrDocumentPairRuleDeleteBehaviorEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Delete\EmrDocumentPairRuleDeleteBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Delete\EmrDocumentPairRuleDeleteFactory.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Truncate\EmrDocumentPairRuleTruncateBehaviorEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Truncate\EmrDocumentPairRuleTruncateBehaviorId.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Truncate\EmrDocumentPairRuleTruncateBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Truncate\EmrDocumentPairRuleTruncateBehaviorListId.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Truncate\EmrDocumentPairRuleTruncateFactory.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Update\EmrDocumentPairRuleUpdateBehaviorEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Update\EmrDocumentPairRuleUpdateBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\EmrDocumentPairRule\Update\EmrDocumentPairRuleUpdateFactory.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\Lock.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\Truncate.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\TypeCollection.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\Unlock.cs" />
+    <Compile Include="EmrDocumentPairRuleBO\Update.cs" />
+    <Compile Include="EmrDocumentScanedBO\Create.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScanedBusinessObject.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\ChangeLock\Lock\EmrDocumentScanedLockBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\ChangeLock\Lock\EmrDocumentScanedLockBehaviorId.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\ChangeLock\Lock\EmrDocumentScanedLockFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\ChangeLock\Unlock\EmrDocumentScanedUnlockBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\ChangeLock\Unlock\EmrDocumentScanedUnlockBehaviorId.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\ChangeLock\Unlock\EmrDocumentScanedUnlockFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Create\EmrDocumentScanedCreateBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Create\EmrDocumentScanedCreateBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Create\EmrDocumentScanedCreateFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Delete\EmrDocumentScanedDeleteBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Delete\EmrDocumentScanedDeleteBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Delete\EmrDocumentScanedDeleteFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Scan\EmrDocumentScanedBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Scan\EmrDocumentScanedProcessor.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Scan\EmrDocumentScanedScanFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Truncate\EmrDocumentScanedTruncateBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Truncate\EmrDocumentScanedTruncateBehaviorId.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Truncate\EmrDocumentScanedTruncateBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Truncate\EmrDocumentScanedTruncateBehaviorListId.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Truncate\EmrDocumentScanedTruncateFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Update\EmrDocumentScanedUpdateBehaviorEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Update\EmrDocumentScanedUpdateBehaviorListEv.cs" />
+    <Compile Include="EmrDocumentScanedBO\EmrDocumentScaned\Update\EmrDocumentScanedUpdateFactory.cs" />
+    <Compile Include="EmrDocumentScanedBO\Lock.cs" />
+    <Compile Include="EmrDocumentScanedBO\Scan.cs" />
+    <Compile Include="EmrDocumentScanedBO\Truncate.cs" />
+    <Compile Include="EmrDocumentScanedBO\TypeCollection.cs" />
+    <Compile Include="EmrDocumentScanedBO\Unlock.cs" />
+    <Compile Include="EmrDocumentScanedBO\Update.cs" />
+    <Compile Include="EmrExamCategoryBO\Create.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategoryBusinessObject.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\ChangeLock\Lock\EmrExamCategoryLockBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\ChangeLock\Lock\EmrExamCategoryLockBehaviorId.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\ChangeLock\Lock\EmrExamCategoryLockFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\ChangeLock\Unlock\EmrExamCategoryUnlockBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\ChangeLock\Unlock\EmrExamCategoryUnlockBehaviorId.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\ChangeLock\Unlock\EmrExamCategoryUnlockFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Create\EmrExamCategoryCreateBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Create\EmrExamCategoryCreateBehaviorListEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Create\EmrExamCategoryCreateFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Delete\EmrExamCategoryDeleteBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Delete\EmrExamCategoryDeleteBehaviorListEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Delete\EmrExamCategoryDeleteFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Truncate\EmrExamCategoryTruncateBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Truncate\EmrExamCategoryTruncateBehaviorId.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Truncate\EmrExamCategoryTruncateBehaviorListEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Truncate\EmrExamCategoryTruncateBehaviorListId.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Truncate\EmrExamCategoryTruncateFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Update\EmrExamCategoryUpdateBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Update\EmrExamCategoryUpdateBehaviorListEv.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\Update\EmrExamCategoryUpdateFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\SaveAll\EmrExamCategorySaveAllFactory.cs" />
+    <Compile Include="EmrExamCategoryBO\EmrExamCategory\SaveAll\EmrExamCategorySaveAllBehaviorEv.cs" />
+    <Compile Include="EmrExamCategoryBO\Lock.cs" />
+    <Compile Include="EmrExamCategoryBO\SaveAll.cs" />
+    <Compile Include="EmrExamCategoryBO\Truncate.cs" />
+    <Compile Include="EmrExamCategoryBO\TypeCollection.cs" />
+    <Compile Include="EmrExamCategoryBO\Unlock.cs" />
+    <Compile Include="EmrExamCategoryBO\Update.cs" />
+    <Compile Include="EmrSignFlowUserBO\Create.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUserBusinessObject.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\ChangeLock\Lock\EmrSignFlowUserLockBehaviorEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\ChangeLock\Lock\EmrSignFlowUserLockBehaviorId.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\ChangeLock\Lock\EmrSignFlowUserLockFactory.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\ChangeLock\Unlock\EmrSignFlowUserUnlockBehaviorEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\ChangeLock\Unlock\EmrSignFlowUserUnlockBehaviorId.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\ChangeLock\Unlock\EmrSignFlowUserUnlockFactory.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Create\EmrSignFlowUserCreateBehaviorEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Create\EmrSignFlowUserCreateBehaviorListEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Create\EmrSignFlowUserCreateFactory.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Delete\EmrSignFlowUserDeleteBehaviorEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Delete\EmrSignFlowUserDeleteBehaviorListEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Delete\EmrSignFlowUserDeleteFactory.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Truncate\EmrSignFlowUserTruncateBehaviorEv.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Truncate\EmrSignFlowUserTruncateBehaviorId.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Truncate\EmrSignFlowUserTruncateBehaviorListEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Truncate\EmrSignFlowUserTruncateBehaviorListId.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Truncate\EmrSignFlowUserTruncateFactory.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Update\EmrSignFlowUserUpdateBehaviorEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Update\EmrSignFlowUserUpdateBehaviorListEv.cs" />
+    <Compile Include="EmrSignFlowUserBO\EmrSignFlowUser\Update\EmrSignFlowUserUpdateFactory.cs" />
+    <Compile Include="EmrSignFlowUserBO\Lock.cs" />
+    <Compile Include="EmrSignFlowUserBO\Truncate.cs" />
+    <Compile Include="EmrSignFlowUserBO\TypeCollection.cs" />
+    <Compile Include="EmrSignFlowUserBO\Unlock.cs" />
+    <Compile Include="EmrSignFlowUserBO\Update.cs" />
+    <Compile Include="Manager\EmrDocumentPairRuleManager.cs" />
+    <Compile Include="Manager\EmrDocumentScanedManager.cs" />
+    <Compile Include="Manager\EmrExamCategoryManager.cs" />
+    <Compile Include="Manager\EmrMediaDocTypeManager.cs" />
+    <Compile Include="Manager\EmrSignerAuthTokenManager.cs" />
+    <Compile Include="Manager\EmrSignFlowUserManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PatientBO\Check.cs" />
+    <Compile Include="PatientBO\Create.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Check\EmrPatientCertificateCheckBehaviorEv.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Check\EmrPatientCertificateCheckFactory.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Create\EmrPatientCertificateCreateBehaviorEv.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Create\EmrPatientCertificateCreateFactory.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Register\EmrPatientCertificateRegisterBehaviorEv.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Register\EmrPatientCertificateRegisterFactory.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Update\EmrPatientCertificateUpdateBehaviorEv.cs" />
+    <Compile Include="PatientBO\EmrPatientCertificate\Update\EmrPatientCertificateUpdateFactory.cs" />
+    <Compile Include="PatientBO\Lock.cs" />
+    <Compile Include="PatientBO\PatientBusinessObject.cs" />
+    <Compile Include="PatientBO\Register.cs" />
+    <Compile Include="PatientBO\Truncate.cs" />
+    <Compile Include="PatientBO\TypeCollection.cs" />
+    <Compile Include="PatientBO\Unlock.cs" />
+    <Compile Include="PatientBO\Update.cs" />
+    <Compile Include="DeviceBO\Delete.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Remove\EmrDeviceRemoveProcessor.cs" />
+    <Compile Include="DocumentBO\Cancel.cs" />
+    <Compile Include="DocumentBO\DeleteByCode.cs" />
+    <Compile Include="DocumentBO\Disissued.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\EmrDocumentContentUtil.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Cancel\EmrDocumentCancelFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Cancel\EmrDocumentCancelBehaviorSdo.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Delete\DeleteByCode\EmrDocumentDeleteByCodeBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Delete\DeleteByCode\EmrDocumentDeleteByCodeFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\DownloadFile\EmrDocumentDownloadFileBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\DownloadFile\EmrDocumentDownloadFileFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\MakeDocumentMerge\EmrDocumentMakeDocumentMergeBySdoCodeBehavior.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\Disissued\EmrDocumentDisissuedFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\Disissued\EmrDocumentUpdateDisissuedBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\Disissued\EmrDocumentUpdateDisissuedBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\EmrDocumentUpdateInfoBehavior.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\Issued\EmrDocumentIssuedFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\Issued\EmrDocumentUpdateIssuedBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\Issued\EmrDocumentUpdateIssuedBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocument\VerifySignData\EmrDocumentVerifySignDataBehaviorTDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\VerifySignData\EmrDocumentVerifySignDataFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\PatientSign\EmrPatientSignBehaviorFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\PatientSign\EmrSignByPatientPdfBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\PatientSign\EmrSignByPatientBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\PatientSign\PatientSignUtil.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignCancel\EmrSignCancelBehaviorFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignCancel\EmrSignCancelBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\Issued.cs" />
+    <Compile Include="DocumentBO\PatientSign.cs" />
+    <Compile Include="DocumentBO\VerifySignData.cs" />
+    <Compile Include="DocumentBO\DownloadFile.cs" />
+    <Compile Include="EventLogUtil\ComplexEventKey.cs" />
+    <Compile Include="EventLogUtil\EmrDocumentDeleteLog.cs" />
+    <Compile Include="EventLogUtil\EmrSignLog.cs" />
+    <Compile Include="EventLogUtil\EventLogGenerator.cs" />
+    <Compile Include="EventLogUtil\LogCommonUtil.cs" />
+    <Compile Include="EventLogUtil\SimpleEventKey.cs" />
+    <Compile Include="Generator\DocumentSaveFolderGenerator.cs" />
+    <Compile Include="Manager\EmrPatientCertificateManager.cs" />
+    <Compile Include="Manager\EmrSignTempManager.cs" />
+    <Compile Include="Manager\EmrSignOrderManager.cs" />
+    <Compile Include="Processor\DeleteOldVersionProcessor.cs" />
+    <Compile Include="Processor\SignerAuthProcessor.cs" />
+    <Compile Include="Scheduler\SwapBlobToFileProcessor.cs" />
+    <Compile Include="SignerBO\AutoUpdate.cs" />
+    <Compile Include="SignerBO\EmrSigner\AutoUpdate\EmrSignerAutoUpdateFactory.cs" />
+    <Compile Include="SignerBO\EmrSigner\AutoUpdate\EmrSignerAutoUpdateSignImageBehavior.cs" />
+    <Compile Include="SignTempBO\Create.cs" />
+    <Compile Include="SignTempBO\Delete.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Create\EmrSignTempCreateBehaviorSDO.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Update\EmrSignTempUpdateBehaviorSDO.cs" />
+    <Compile Include="SignTempBO\SignTempBusinessObject.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\ChangeLock\Lock\EmrSignTempLockBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\ChangeLock\Lock\EmrSignTempLockBehaviorId.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\ChangeLock\Lock\EmrSignTempLockFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\ChangeLock\Unlock\EmrSignTempUnlockBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\ChangeLock\Unlock\EmrSignTempUnlockBehaviorId.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\ChangeLock\Unlock\EmrSignTempUnlockFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Create\EmrSignTempCreateBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Create\EmrSignTempCreateBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Create\EmrSignTempCreateFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Delete\EmrSignTempDeleteBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Delete\EmrSignTempDeleteBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Delete\EmrSignTempDeleteFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Truncate\EmrSignTempTruncateBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Truncate\EmrSignTempTruncateBehaviorId.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Truncate\EmrSignTempTruncateBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Truncate\EmrSignTempTruncateBehaviorListId.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Truncate\EmrSignTempTruncateFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Update\EmrSignTempUpdateBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Update\EmrSignTempUpdateBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignTemp\Update\EmrSignTempUpdateFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\ChangeLock\Lock\EmrSignOrderLockBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\ChangeLock\Lock\EmrSignOrderLockBehaviorId.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\ChangeLock\Lock\EmrSignOrderLockFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\ChangeLock\Unlock\EmrSignOrderUnlockBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\ChangeLock\Unlock\EmrSignOrderUnlockBehaviorId.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\ChangeLock\Unlock\EmrSignOrderUnlockFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Create\EmrSignOrderCreateBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Create\EmrSignOrderCreateBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Create\EmrSignOrderCreateFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Delete\EmrSignOrderDeleteBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Delete\EmrSignOrderDeleteBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Delete\EmrSignOrderDeleteFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Truncate\EmrSignOrderTruncateBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Truncate\EmrSignOrderTruncateBehaviorId.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Truncate\EmrSignOrderTruncateBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Truncate\EmrSignOrderTruncateBehaviorListId.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Truncate\EmrSignOrderTruncateFactory.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Update\EmrSignOrderUpdateBehaviorEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Update\EmrSignOrderUpdateBehaviorListEv.cs" />
+    <Compile Include="SignTempBO\EmrSignOrder\Update\EmrSignOrderUpdateFactory.cs" />
+    <Compile Include="SignTempBO\Lock.cs" />
+    <Compile Include="SignTempBO\Truncate.cs" />
+    <Compile Include="SignTempBO\TypeCollection.cs" />
+    <Compile Include="SignTempBO\Unlock.cs" />
+    <Compile Include="SignTempBO\Update.cs" />
+    <Compile Include="DeviceBO\Remove.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Remove\EmrDeviceRemoveBehaviorSDO.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Remove\EmrDeviceRemoveFactory.cs" />
+    <Compile Include="DeviceBO\Register.cs" />
+    <Compile Include="DeviceBO\Create.cs" />
+    <Compile Include="DeviceBO\EmrDevice\ChangeLock\Lock\EmrDeviceLockBehaviorEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\ChangeLock\Lock\EmrDeviceLockBehaviorId.cs" />
+    <Compile Include="DeviceBO\EmrDevice\ChangeLock\Lock\EmrDeviceLockFactory.cs" />
+    <Compile Include="DeviceBO\EmrDevice\ChangeLock\Unlock\EmrDeviceUnlockBehaviorEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\ChangeLock\Unlock\EmrDeviceUnlockBehaviorId.cs" />
+    <Compile Include="DeviceBO\EmrDevice\ChangeLock\Unlock\EmrDeviceUnlockFactory.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Create\EmrDeviceCreateBehaviorEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Create\EmrDeviceCreateBehaviorListEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Create\EmrDeviceCreateFactory.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Delete\EmrDeviceDeleteBehaviorEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Delete\EmrDeviceDeleteBehaviorListEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Delete\EmrDeviceDeleteFactory.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Register\EmrDeviceRegisterBehaviorSDO.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Register\EmrDeviceRegisterFactory.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Truncate\EmrDeviceTruncateBehaviorEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Truncate\EmrDeviceTruncateBehaviorId.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Truncate\EmrDeviceTruncateBehaviorListEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Truncate\EmrDeviceTruncateBehaviorListId.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Truncate\EmrDeviceTruncateFactory.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Update\EmrDeviceUpdateBehaviorEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Update\EmrDeviceUpdateBehaviorListEv.cs" />
+    <Compile Include="DeviceBO\EmrDevice\Update\EmrDeviceUpdateFactory.cs" />
+    <Compile Include="DeviceBO\Lock.cs" />
+    <Compile Include="DeviceBO\DeviceBusinessObject.cs" />
+    <Compile Include="DeviceBO\Truncate.cs" />
+    <Compile Include="DeviceBO\TypeCollection.cs" />
+    <Compile Include="DeviceBO\Unlock.cs" />
+    <Compile Include="DeviceBO\Update.cs" />
+    <Compile Include="DocumentBO\Check.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\ChangeLock\Lock\EmrAttachmentLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\ChangeLock\Lock\EmrAttachmentLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\ChangeLock\Lock\EmrAttachmentLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\ChangeLock\Unlock\EmrAttachmentUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\ChangeLock\Unlock\EmrAttachmentUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\ChangeLock\Unlock\EmrAttachmentUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Create\EmrAttachmentCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Create\EmrAttachmentCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Create\EmrAttachmentCreateBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Create\EmrAttachmentCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Delete\EmrAttachmentDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Delete\EmrAttachmentDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Delete\EmrAttachmentDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Truncate\EmrAttachmentTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Truncate\EmrAttachmentTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Truncate\EmrAttachmentTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Truncate\EmrAttachmentTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Truncate\EmrAttachmentTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Update\EmrAttachmentUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Update\EmrAttachmentUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrAttachment\Update\EmrAttachmentUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\ChangeLock\Lock\EmrDocumentContentLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\ChangeLock\Lock\EmrDocumentContentLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\ChangeLock\Lock\EmrDocumentContentLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\ChangeLock\Unlock\EmrDocumentContentUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\ChangeLock\Unlock\EmrDocumentContentUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\ChangeLock\Unlock\EmrDocumentContentUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Create\EmrDocumentContentCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Create\EmrDocumentContentCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Create\EmrDocumentContentCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Delete\EmrDocumentContentDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Delete\EmrDocumentContentDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Delete\EmrDocumentContentDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Truncate\EmrDocumentContentTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Truncate\EmrDocumentContentTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Truncate\EmrDocumentContentTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Truncate\EmrDocumentContentTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Truncate\EmrDocumentContentTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Update\EmrDocumentContentUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Update\EmrDocumentContentUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentContent\Update\EmrDocumentContentUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\ChangeLock\Lock\EmrDocumentGroupLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\ChangeLock\Lock\EmrDocumentGroupLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\ChangeLock\Lock\EmrDocumentGroupLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\ChangeLock\Unlock\EmrDocumentGroupUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\ChangeLock\Unlock\EmrDocumentGroupUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\ChangeLock\Unlock\EmrDocumentGroupUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Create\EmrDocumentGroupCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Create\EmrDocumentGroupCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Create\EmrDocumentGroupCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Delete\EmrDocumentGroupDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Delete\EmrDocumentGroupDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Delete\EmrDocumentGroupDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Truncate\EmrDocumentGroupTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Truncate\EmrDocumentGroupTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Truncate\EmrDocumentGroupTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Truncate\EmrDocumentGroupTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Truncate\EmrDocumentGroupTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Update\EmrDocumentGroupUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Update\EmrDocumentGroupUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentGroup\Update\EmrDocumentGroupUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Check\EmrDocumentCheckFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Check\EmrDocumentCheckMediRecordByTreatmentCodeBehavior.cs" />
+    <Compile Include="DocumentBO\EmrDocument\MakeDocumentMerge\EmrDocumentMakeDocumentMergeByMergeCodeCodeBehavior.cs" />
+    <Compile Include="DocumentBO\EmrDocument\MakeDocumentMerge\EmrDocumentMakeDocumentMergeFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\EmrDocumentUpdateBehaviorTDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Util\EmrDocumentUtil.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Util\HisCodeStockParser.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Util\PairRuleResolver.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\ChangeLock\Lock\EmrOfflineSignLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\ChangeLock\Lock\EmrOfflineSignLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\ChangeLock\Lock\EmrOfflineSignLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\ChangeLock\Unlock\EmrOfflineSignUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\ChangeLock\Unlock\EmrOfflineSignUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\ChangeLock\Unlock\EmrOfflineSignUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Create\EmrOfflineSignCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Create\EmrOfflineSignCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Create\EmrOfflineSignCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Delete\EmrOfflineSignDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Delete\EmrOfflineSignDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Delete\EmrOfflineSignDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Truncate\EmrOfflineSignTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Truncate\EmrOfflineSignTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Truncate\EmrOfflineSignTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Truncate\EmrOfflineSignTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Truncate\EmrOfflineSignTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Update\EmrOfflineSignUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Update\EmrOfflineSignUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrOfflineSign\Update\EmrOfflineSignUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrRelation\ChangeLock\Lock\EmrRelationLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\ChangeLock\Lock\EmrRelationLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrRelation\ChangeLock\Lock\EmrRelationLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrRelation\ChangeLock\Unlock\EmrRelationUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\ChangeLock\Unlock\EmrRelationUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrRelation\ChangeLock\Unlock\EmrRelationUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Create\EmrRelationCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Create\EmrRelationCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Create\EmrRelationCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Delete\EmrRelationDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Delete\EmrRelationDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Delete\EmrRelationDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Truncate\EmrRelationTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Truncate\EmrRelationTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Truncate\EmrRelationTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Truncate\EmrRelationTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Truncate\EmrRelationTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Update\EmrRelationUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Update\EmrRelationUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrRelation\Update\EmrRelationUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\EmrSignUtil.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignPdf\EmrSignSimCaPdfBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\Update\EmrSignUpdateBehaviorSDO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DocumentBO\Finish.cs" />
+    <Compile Include="DocumentBO\Delete.cs" />
+    <Compile Include="DocumentBO\EmrSign\Finish\EmrSignFinishBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrSign\Finish\EmrSignFinishBehaviorFactory.cs" />
+    <Compile Include="DocumentBO\MakeDocumentMerge.cs" />
+    <Compile Include="DocumentBO\Reject.cs" />
+    <Compile Include="DocumentBO\DocumentBusinessObjectPlus.cs" />
+    <Compile Include="DocumentBO\CreateAndSign.cs" />
+    <Compile Include="DocumentBO\Create.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\ChangeLock\Lock\EmrDocumentTypeLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\ChangeLock\Lock\EmrDocumentTypeLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\ChangeLock\Lock\EmrDocumentTypeLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\ChangeLock\Unlock\EmrDocumentTypeUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\ChangeLock\Unlock\EmrDocumentTypeUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\ChangeLock\Unlock\EmrDocumentTypeUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Create\EmrDocumentTypeCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Create\EmrDocumentTypeCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Create\EmrDocumentTypeCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Delete\EmrDocumentTypeDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Delete\EmrDocumentTypeDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Delete\EmrDocumentTypeDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Truncate\EmrDocumentTypeTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Truncate\EmrDocumentTypeTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Truncate\EmrDocumentTypeTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Truncate\EmrDocumentTypeTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Truncate\EmrDocumentTypeTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Update\EmrDocumentTypeUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Update\EmrDocumentTypeUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocumentType\Update\EmrDocumentTypeUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\ChangeLock\Lock\EmrDocumentLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\ChangeLock\Lock\EmrDocumentLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocument\ChangeLock\Lock\EmrDocumentLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\ChangeLock\Unlock\EmrDocumentUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\ChangeLock\Unlock\EmrDocumentUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocument\ChangeLock\Unlock\EmrDocumentUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\CreateAndSign\EmrDocumentCreateAndSignFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\CreateAndSign\EmrDocumentCreateAndSignHsmBehaviorTDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\CreateAndSign\EmrDocumentCreateAndSignUsbBehaviorTDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Create\EmrDocumentCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Create\EmrDocumentCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Create\EmrDocumentCreateBehaviorTDO.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Create\EmrDocumentCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Delete\EmrDocumentDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Delete\EmrDocumentDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Delete\EmrDocumentDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Truncate\EmrDocumentTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Truncate\EmrDocumentTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Truncate\EmrDocumentTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Truncate\EmrDocumentTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Truncate\EmrDocumentTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\EmrDocumentUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\EmrDocumentUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrDocument\Update\EmrDocumentUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\ChangeLock\Lock\EmrSignLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\ChangeLock\Lock\EmrSignLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrSign\ChangeLock\Lock\EmrSignLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\ChangeLock\Unlock\EmrSignUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\ChangeLock\Unlock\EmrSignUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrSign\ChangeLock\Unlock\EmrSignUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\Create\EmrSignCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Create\EmrSignCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Create\EmrSignCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\Delete\EmrSignDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Delete\EmrSignDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Delete\EmrSignDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\Reject\EmrSignRejectBehaviorFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\Reject\EmrSignRejectBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignPdf\EmrSignHsmPdfBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignPdf\EmrSignPdfBehaviorFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\SignPdf\EmrSignUsbPdfBehaviorSDO.cs" />
+    <Compile Include="DocumentBO\EmrSign\Truncate\EmrSignTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Truncate\EmrSignTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrSign\Truncate\EmrSignTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Truncate\EmrSignTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrSign\Truncate\EmrSignTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrSign\Update\EmrSignUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Update\EmrSignUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrSign\Update\EmrSignUpdateFactory.cs" />
+    <Compile Include="DocumentBO\EmrVersion\ChangeLock\Lock\EmrVersionLockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\ChangeLock\Lock\EmrVersionLockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrVersion\ChangeLock\Lock\EmrVersionLockFactory.cs" />
+    <Compile Include="DocumentBO\EmrVersion\ChangeLock\Unlock\EmrVersionUnlockBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\ChangeLock\Unlock\EmrVersionUnlockBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrVersion\ChangeLock\Unlock\EmrVersionUnlockFactory.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Create\EmrVersionCreateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Create\EmrVersionCreateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Create\EmrVersionCreateFactory.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Delete\EmrVersionDeleteBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Delete\EmrVersionDeleteBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Delete\EmrVersionDeleteFactory.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Truncate\EmrVersionTruncateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Truncate\EmrVersionTruncateBehaviorId.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Truncate\EmrVersionTruncateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Truncate\EmrVersionTruncateBehaviorListId.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Truncate\EmrVersionTruncateFactory.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Update\EmrVersionUpdateBehaviorEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Update\EmrVersionUpdateBehaviorListEv.cs" />
+    <Compile Include="DocumentBO\EmrVersion\Update\EmrVersionUpdateFactory.cs" />
+    <Compile Include="DocumentBO\Lock.cs" />
+    <Compile Include="DocumentBO\DocumentBusinessObject.cs" />
+    <Compile Include="DocumentBO\SignPdf.cs" />
+    <Compile Include="DocumentBO\Truncate.cs" />
+    <Compile Include="DocumentBO\TypeCollection.cs" />
+    <Compile Include="DocumentBO\Unlock.cs" />
+    <Compile Include="DocumentBO\Update.cs" />
+    <Compile Include="IExecute.cs" />
+    <Compile Include="Manager\EmrAttachmentManager.cs" />
+    <Compile Include="Manager\EmrDocumentContentManager.cs" />
+    <Compile Include="Manager\EmrDocumentGroupManager.cs" />
+    <Compile Include="Manager\EmrDeviceManager.cs" />
+    <Compile Include="Manager\EmrOfflineSignManager.cs" />
+    <Compile Include="Manager\EmrConfigManager.cs" />
+    <Compile Include="Manager\EmrRelationManager.cs" />
+    <Compile Include="Manager\EmrRecordTypeManager.cs" />
+    <Compile Include="Manager\EmrRecordDataManager.cs" />
+    <Compile Include="Manager\EmrRecordManager.cs" />
+    <Compile Include="Manager\EmrSignerFlowManager.cs" />
+    <Compile Include="Manager\EmrFlowManager.cs" />
+    <Compile Include="Manager\EmrBusinessManager.cs" />
+    <Compile Include="Manager\EmrTreatmentManagerPlus.cs" />
+    <Compile Include="Manager\EmrViewerManagerPlus.cs" />
+    <Compile Include="Manager\EmrSignManagerPlus.cs" />
+    <Compile Include="Manager\EmrDocumentManagerPlus.cs" />
+    <Compile Include="Manager\EmrViewerManager.cs" />
+    <Compile Include="Manager\EmrTreatmentManager.cs" />
+    <Compile Include="Manager\EmrSignerManager.cs" />
+    <Compile Include="Manager\EmrVersionManager.cs" />
+    <Compile Include="Manager\EmrSignManager.cs" />
+    <Compile Include="Manager\EmrDocumentTypeManager.cs" />
+    <Compile Include="Manager\EmrDocumentManager.cs" />
+    <Compile Include="Processor\FireBaseNotificationProcessor.cs" />
+    <Compile Include="Processor\SendEmailNotiRejectProcessor.cs" />
+    <Compile Include="Processor\SendEmailToSignProcessor.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RecordBO\RecordBusinessObject.cs" />
+    <Compile Include="RecordBO\RecordBusinessObjectPlus.cs" />
+    <Compile Include="RecordBO\Create.cs" />
+    <Compile Include="RecordBO\Delete.cs" />
+    <Compile Include="RecordBO\EmrRecordData\ChangeLock\Lock\EmrRecordDataLockBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\ChangeLock\Lock\EmrRecordDataLockBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecordData\ChangeLock\Lock\EmrRecordDataLockFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordData\ChangeLock\Unlock\EmrRecordDataUnlockBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\ChangeLock\Unlock\EmrRecordDataUnlockBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecordData\ChangeLock\Unlock\EmrRecordDataUnlockFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Create\EmrRecordDataCreateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Create\EmrRecordDataCreateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Create\EmrRecordDataCreateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Delete\EmrRecordDataDeleteBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Delete\EmrRecordDataDeleteBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Delete\EmrRecordDataDeleteFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Truncate\EmrRecordDataTruncateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Truncate\EmrRecordDataTruncateBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Truncate\EmrRecordDataTruncateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Truncate\EmrRecordDataTruncateBehaviorListId.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Truncate\EmrRecordDataTruncateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Update\EmrRecordDataUpdateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Update\EmrRecordDataUpdateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordData\Update\EmrRecordDataUpdateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordType\ChangeLock\Lock\EmrRecordTypeLockBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\ChangeLock\Lock\EmrRecordTypeLockBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecordType\ChangeLock\Lock\EmrRecordTypeLockFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordType\ChangeLock\Unlock\EmrRecordTypeUnlockBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\ChangeLock\Unlock\EmrRecordTypeUnlockBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecordType\ChangeLock\Unlock\EmrRecordTypeUnlockFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Create\EmrRecordTypeCreateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Create\EmrRecordTypeCreateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Create\EmrRecordTypeCreateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Delete\EmrRecordTypeDeleteBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Delete\EmrRecordTypeDeleteBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Delete\EmrRecordTypeDeleteFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Truncate\EmrRecordTypeTruncateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Truncate\EmrRecordTypeTruncateBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Truncate\EmrRecordTypeTruncateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Truncate\EmrRecordTypeTruncateBehaviorListId.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Truncate\EmrRecordTypeTruncateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Update\EmrRecordTypeUpdateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Update\EmrRecordTypeUpdateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecordType\Update\EmrRecordTypeUpdateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecord\ChangeLock\Lock\EmrRecordLockBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\ChangeLock\Lock\EmrRecordLockBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecord\ChangeLock\Lock\EmrRecordLockFactory.cs" />
+    <Compile Include="RecordBO\EmrRecord\ChangeLock\Unlock\EmrRecordUnlockBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\ChangeLock\Unlock\EmrRecordUnlockBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecord\ChangeLock\Unlock\EmrRecordUnlockFactory.cs" />
+    <Compile Include="RecordBO\EmrRecord\Create\EmrRecordCreateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Create\EmrRecordCreateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Create\EmrRecordCreateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecord\Delete\EmrRecordDeleteBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Delete\EmrRecordDeleteBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Delete\EmrRecordDeleteFactory.cs" />
+    <Compile Include="RecordBO\EmrRecord\Truncate\EmrRecordTruncateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Truncate\EmrRecordTruncateBehaviorId.cs" />
+    <Compile Include="RecordBO\EmrRecord\Truncate\EmrRecordTruncateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Truncate\EmrRecordTruncateBehaviorListId.cs" />
+    <Compile Include="RecordBO\EmrRecord\Truncate\EmrRecordTruncateFactory.cs" />
+    <Compile Include="RecordBO\EmrRecord\Update\EmrRecordUpdateBehaviorEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Update\EmrRecordUpdateBehaviorListEv.cs" />
+    <Compile Include="RecordBO\EmrRecord\Update\EmrRecordUpdateFactory.cs" />
+    <Compile Include="RecordBO\Lock.cs" />
+    <Compile Include="RecordBO\Truncate.cs" />
+    <Compile Include="RecordBO\TypeCollection.cs" />
+    <Compile Include="RecordBO\Unlock.cs" />
+    <Compile Include="RecordBO\Update.cs" />
+    <Compile Include="Scheduler\OfflineSign\EmrOfflineSignProcessor.cs" />
+    <Compile Include="Scheduler\OfflineSign\ReSignOfflineProcessor.cs" />
+    <Compile Include="Scheduler\OfflineSign\EmrSignProcessor.cs" />
+    <Compile Include="SignerBO\Create.cs" />
+    <Compile Include="SignerBO\EmrSigner\Create\EmrSignerCreateBehaviorSDO.cs" />
+    <Compile Include="SignerBO\EmrSigner\Update\EmrSignerUpdateBehaviorSDO.cs" />
+    <Compile Include="SignerBO\SignerBusinessObject.cs" />
+    <Compile Include="SignerBO\EmrSigner\ChangeLock\Lock\EmrSignerLockBehaviorEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\ChangeLock\Lock\EmrSignerLockBehaviorId.cs" />
+    <Compile Include="SignerBO\EmrSigner\ChangeLock\Lock\EmrSignerLockFactory.cs" />
+    <Compile Include="SignerBO\EmrSigner\ChangeLock\Unlock\EmrSignerUnlockBehaviorEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\ChangeLock\Unlock\EmrSignerUnlockBehaviorId.cs" />
+    <Compile Include="SignerBO\EmrSigner\ChangeLock\Unlock\EmrSignerUnlockFactory.cs" />
+    <Compile Include="SignerBO\EmrSigner\Create\EmrSignerCreateBehaviorEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Create\EmrSignerCreateBehaviorListEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Create\EmrSignerCreateFactory.cs" />
+    <Compile Include="SignerBO\EmrSigner\Delete\EmrSignerDeleteBehaviorEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Delete\EmrSignerDeleteBehaviorListEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Delete\EmrSignerDeleteFactory.cs" />
+    <Compile Include="SignerBO\EmrSigner\Truncate\EmrSignerTruncateBehaviorEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Truncate\EmrSignerTruncateBehaviorId.cs" />
+    <Compile Include="SignerBO\EmrSigner\Truncate\EmrSignerTruncateBehaviorListEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Truncate\EmrSignerTruncateBehaviorListId.cs" />
+    <Compile Include="SignerBO\EmrSigner\Truncate\EmrSignTruncateFactory.cs" />
+    <Compile Include="SignerBO\EmrSigner\Update\EmrSignerUpdateBehaviorEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Update\EmrSignerUpdateBehaviorListEv.cs" />
+    <Compile Include="SignerBO\EmrSigner\Update\EmrSignerUpdateFactory.cs" />
+    <Compile Include="SignerBO\Lock.cs" />
+    <Compile Include="SignerBO\Truncate.cs" />
+    <Compile Include="SignerBO\TypeCollection.cs" />
+    <Compile Include="SignerBO\Unlock.cs" />
+    <Compile Include="SignerBO\Update.cs" />
+    <Compile Include="SplitPdf\ImageOfPageADO.cs" />
+    <Compile Include="SplitPdf\ImageOfPageDTO.cs" />
+    <Compile Include="SplitPdf\LicenceProcess.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SplitPdf\ProcessFile.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="SplitPdf\SignPositionADO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Sync\EmrCloud\CreateOrUpdateTreatment.cs" />
+    <Compile Include="Sync\EmrCloud\DocumentCreate.cs" />
+    <Compile Include="Sync\EmrCloud\DocumentDelete.cs" />
+    <Compile Include="Sync\EmrCloud\SignerCreate.cs" />
+    <Compile Include="Sync\EmrCloud\SyncEmrCloudProcessor.cs" />
+    <Compile Include="Sync\Integrate\PatientSignNotifyProcessor.cs" />
+    <Compile Include="Sync\Integrate\SyncIntegrateProcessor.cs" />
+    <Compile Include="TreatmentBO\ApproveSign.cs" />
+    <Compile Include="TreatmentBO\CheckViewer.cs" />
+    <Compile Include="TreatmentBO\Approve.cs" />
+    <Compile Include="TreatmentBO\CreateOrUpdate.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ApproveSign\Approve\EmrTreatmentApproveBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ApproveSign\Approve\EmrTreatmentApproveFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ApproveSign\Unapprove\EmrTreatmentUnapproveBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ApproveSign\Unapprove\EmrTreatmentUnapproveFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\CreateOrUpdate\EmrTreatmentCreateOrUpdateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\CreateOrUpdate\EmrTreatmentCreateOrUpdateFactory.cs" />
+    <Compile Include="TreatmentBO\TreatmentBusinessObjectPlus.cs" />
+    <Compile Include="TreatmentBO\Reject.cs" />
+    <Compile Include="TreatmentBO\Create.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\CheckViewer\EmrTreatmentCheckViewerBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\CheckViewer\EmrTreatmentCheckViewerFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Approve\EmrViewerApproveBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Approve\EmrViewerApproveFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Reject\EmrViewerRejectBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Reject\EmrViewerRejectFactory.cs" />
+    <Compile Include="TreatmentBO\TreatmentBusinessObject.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ChangeLock\Lock\EmrTreatmentLockBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ChangeLock\Lock\EmrTreatmentLockBehaviorId.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ChangeLock\Lock\EmrTreatmentLockFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ChangeLock\Unlock\EmrTreatmentUnlockBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ChangeLock\Unlock\EmrTreatmentUnlockBehaviorId.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\ChangeLock\Unlock\EmrTreatmentUnlockFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Create\EmrTreatmentCreateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Create\EmrTreatmentCreateBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Create\EmrTreatmentCreateFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Delete\EmrTreatmentDeleteBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Delete\EmrTreatmentDeleteBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Delete\EmrTreatmentDeleteFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Truncate\EmrTreatmentTruncateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Truncate\EmrTreatmentTruncateBehaviorId.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Truncate\EmrTreatmentTruncateBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Truncate\EmrTreatmentTruncateBehaviorListId.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Truncate\EmrTreatmentTruncateFactory.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Update\EmrTreatmentUpdateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Update\EmrTreatmentUpdateBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrTreatment\Update\EmrTreatmentUpdateFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\ChangeLock\Lock\EmrViewerLockBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\ChangeLock\Lock\EmrViewerLockBehaviorId.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\ChangeLock\Lock\EmrViewerLockFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\ChangeLock\Unlock\EmrViewerUnlockBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\ChangeLock\Unlock\EmrViewerUnlockBehaviorId.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\ChangeLock\Unlock\EmrViewerUnlockFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Create\EmrViewerCreateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Create\EmrViewerCreateBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Create\EmrViewerCreateFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Delete\EmrViewerDeleteBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Delete\EmrViewerDeleteBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Delete\EmrViewerDeleteFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Truncate\EmrViewerTruncateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Truncate\EmrViewerTruncateBehaviorId.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Truncate\EmrViewerTruncateBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Truncate\EmrViewerTruncateBehaviorListId.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Truncate\EmrViewerTruncateFactory.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Update\EmrViewerUpdateBehaviorEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Update\EmrViewerUpdateBehaviorListEv.cs" />
+    <Compile Include="TreatmentBO\EmrViewer\Update\EmrViewerUpdateFactory.cs" />
+    <Compile Include="TreatmentBO\Lock.cs" />
+    <Compile Include="TreatmentBO\Truncate.cs" />
+    <Compile Include="TreatmentBO\TypeCollection.cs" />
+    <Compile Include="TreatmentBO\UnapproveSign.cs" />
+    <Compile Include="TreatmentBO\Unlock.cs" />
+    <Compile Include="TreatmentBO\Update.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EMR.ApiConsumerManager\EMR.ApiConsumerManager.csproj">
+      <Project>{e28e8957-3038-478a-a3ed-22af9e6b82b1}</Project>
+      <Name>EMR.ApiConsumerManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.CheckBusiness\EMR.CheckBusiness.csproj">
+      <Project>{2d4db6f1-e9fc-4a5e-a24c-7023a92b99e6}</Project>
+      <Name>EMR.CheckBusiness</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.ConfigManager\EMR.ConfigManager.csproj">
+      <Project>{a51dac80-0bc7-4907-9458-a2e2253a660d}</Project>
+      <Name>EMR.ConfigManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.DAO\EMR.DAO.csproj">
+      <Project>{32cad909-6581-436c-b287-fac52624f9dc}</Project>
+      <Name>EMR.DAO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.EFMODEL\EMR.EFMODEL.csproj">
+      <Project>{9c9c745c-8896-465e-ba16-8ad5b0cab344}</Project>
+      <Name>EMR.EFMODEL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.FileStorage\EMR.FileStorage.csproj">
+      <Project>{45a55289-f3bd-4872-9c69-9e8f898f8397}</Project>
+      <Name>EMR.FileStorage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.Filter\EMR.Filter.csproj">
+      <Project>{6c481dc3-9c56-46bf-b07a-3106ce700ae1}</Project>
+      <Name>EMR.Filter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.GetManager\EMR.GetManager.csproj">
+      <Project>{d935baff-ec6c-4923-8b98-f6ea0f034650}</Project>
+      <Name>EMR.GetManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.HSMServer\EMR.HSMServer.csproj">
+      <Project>{e7444f12-ea7b-4f4b-8a9b-c29efe0f83d3}</Project>
+      <Name>EMR.HSMServer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryBug\EMR.LibraryBug.csproj">
+      <Project>{14eb9cfc-ee4c-4ee2-a928-d63fad342548}</Project>
+      <Name>EMR.LibraryBug</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryEventLog\EMR.LibraryEventLog.csproj">
+      <Project>{38e3f291-da3f-41ee-87cc-b79d9ca3e048}</Project>
+      <Name>EMR.LibraryEventLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryMessage\EMR.LibraryMessage.csproj">
+      <Project>{9d376d2d-3c3b-4f13-9b65-2e449448e6a6}</Project>
+      <Name>EMR.LibraryMessage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.SDO\EMR.SDO.csproj">
+      <Project>{cb89d54b-5080-48a5-a4cf-12a6e379ff9e}</Project>
+      <Name>EMR.SDO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.TDO\EMR.TDO.csproj">
+      <Project>{389ab599-95f5-4233-92ec-5cf04316e5d3}</Project>
+      <Name>EMR.TDO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.UTILITY\EMR.UTILITY.csproj">
+      <Project>{da6e2a8c-ca34-462e-9321-cfa5d6912bce}</Project>
+      <Name>EMR.UTILITY</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IMSys.DbConfig.EMR_RS\IMSys.DbConfig.EMR_RS.csproj">
+      <Project>{40c3f44a-854d-4051-ad2b-9af79e74e3a8}</Project>
+      <Name>IMSys.DbConfig.EMR_RS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DocumentBO\EmrSignerAuthToken\ChangeLock\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

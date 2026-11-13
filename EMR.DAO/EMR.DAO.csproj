@@ -1,0 +1,418 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{32CAD909-6581-436C-B287-FAC52624F9DC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EMR.DAO</RootNamespace>
+    <AssemblyName>EMR.DAO</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>lib\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Logging">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Logging\Inventec.Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Repository">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Repository\Inventec.Common.Repository.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Core">
+      <HintPath>..\..\..\RELEASE\Inventec.Core\Inventec.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Token.ResourceSystem">
+      <HintPath>..\..\..\RELEASE\Inventec.Token\Inventec.Token.ResourceSystem\Inventec.Token.ResourceSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base\AppContext.cs" />
+    <Compile Include="Base\BridgeDAO.cs" />
+    <Compile Include="Base\ContextUtil.cs" />
+    <Compile Include="Base\DAOWorker.cs" />
+    <Compile Include="Base\ReflectionQueryable.cs" />
+    <Compile Include="Base\StagingObjectBase.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheck.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCreate.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleDAO.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleDelete.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleGet.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleTruncate.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleUpdate.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheck.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCreate.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedDAO.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedDelete.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedGet.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedTruncate.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedUpdate.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheck.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCreate.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryDAO.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryDelete.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryGet.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryTruncate.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryUpdate.cs" />
+    <Compile Include="EmrExamCategorySaveAll\EmrExamCategorySaveAllDAO.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheck.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckExistsCode.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCreate.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeDAO.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeDelete.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeGet.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeGetByCode.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeGetDicByCode.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeTruncate.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeUpdate.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCheck.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCreate.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateDAO.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateDelete.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateGet.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateTruncate.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateUpdate.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentCheck.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentCreate.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentDAO.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentDelete.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentGet.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentTruncate.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentUpdate.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCheck.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCreate.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentDAO.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentDelete.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentGet.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentTruncate.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentUpdate.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheck.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckExistsCode.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCreate.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupDAO.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupDelete.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupGet.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupGetByCode.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupGetDicByCode.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupTruncate.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupUpdate.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheck.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckExistsCode.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCreate.cs" />
+    <Compile Include="EmrDevice\EmrDeviceDAO.cs" />
+    <Compile Include="EmrDevice\EmrDeviceDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrDevice\EmrDeviceDelete.cs" />
+    <Compile Include="EmrDevice\EmrDeviceGet.cs" />
+    <Compile Include="EmrDevice\EmrDeviceGetByCode.cs" />
+    <Compile Include="EmrDevice\EmrDeviceGetDicByCode.cs" />
+    <Compile Include="EmrDevice\EmrDeviceTruncate.cs" />
+    <Compile Include="EmrDevice\EmrDeviceUpdate.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCheck.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCreate.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignDAO.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignDelete.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignGet.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignTruncate.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignUpdate.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheck.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckExistsKey.cs" />
+    <Compile Include="EmrConfig\EmrConfigCreate.cs" />
+    <Compile Include="EmrConfig\EmrConfigDAO.cs" />
+    <Compile Include="EmrConfig\EmrConfigDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrConfig\EmrConfigDelete.cs" />
+    <Compile Include="EmrConfig\EmrConfigGet.cs" />
+    <Compile Include="EmrConfig\EmrConfigGetByKey.cs" />
+    <Compile Include="EmrConfig\EmrConfigGetDicByKey.cs" />
+    <Compile Include="EmrConfig\EmrConfigTruncate.cs" />
+    <Compile Include="EmrConfig\EmrConfigUpdate.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheck.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckExistsCode.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCreate.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessDAO.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessDelete.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessGet.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessGetByCode.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessGetDicByCode.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessTruncate.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessUpdate.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheck.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckExistsCode.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCreate.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeDAO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EmrDocumentType\EmrDocumentTypeDAOPlus_Full_NoView.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EmrDocumentType\EmrDocumentTypeDelete.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeGet.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeGetByCode.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeGetDicByCode.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeTruncate.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeUpdate.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheck.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckExistsCode.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCreate.cs" />
+    <Compile Include="EmrDocument\EmrDocumentDAO.cs" />
+    <Compile Include="EmrDocument\EmrDocumentDAOPlus_Full.cs" />
+    <Compile Include="EmrDocument\EmrDocumentDelete.cs" />
+    <Compile Include="EmrDocument\EmrDocumentGet.cs" />
+    <Compile Include="EmrDocument\EmrDocumentGetByCode.cs" />
+    <Compile Include="EmrDocument\EmrDocumentGetDicByCode.cs" />
+    <Compile Include="EmrDocument\EmrDocumentGetView.cs" />
+    <Compile Include="EmrDocument\EmrDocumentGetViewByCode.cs" />
+    <Compile Include="EmrDocument\EmrDocumentGetViewById.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EmrDocument\EmrDocumentTruncate.cs" />
+    <Compile Include="EmrDocument\EmrDocumentUpdate.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheck.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckExistsCode.cs" />
+    <Compile Include="EmrFlow\EmrFlowCreate.cs" />
+    <Compile Include="EmrFlow\EmrFlowDAO.cs" />
+    <Compile Include="EmrFlow\EmrFlowDAOPlus_Full.cs" />
+    <Compile Include="EmrFlow\EmrFlowDelete.cs" />
+    <Compile Include="EmrFlow\EmrFlowGet.cs" />
+    <Compile Include="EmrFlow\EmrFlowGetByCode.cs" />
+    <Compile Include="EmrFlow\EmrFlowGetDicByCode.cs" />
+    <Compile Include="EmrFlow\EmrFlowGetView.cs" />
+    <Compile Include="EmrFlow\EmrFlowGetViewByCode.cs" />
+    <Compile Include="EmrFlow\EmrFlowGetViewById.cs" />
+    <Compile Include="EmrFlow\EmrFlowTruncate.cs" />
+    <Compile Include="EmrFlow\EmrFlowUpdate.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthCheck.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthCreate.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthDAO.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthDelete.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthGet.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthTruncate.cs" />
+    <Compile Include="EmrPatientSignAuth\EmrPatientSignAuthUpdate.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheck.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCreate.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataDAO.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataDelete.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataGet.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataTruncate.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataUpdate.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheck.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckExistsCode.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCreate.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeDAO.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeDelete.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeGet.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeGetByCode.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeGetDicByCode.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeTruncate.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeUpdate.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheck.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckExistsCode.cs" />
+    <Compile Include="EmrRecord\EmrRecordCreate.cs" />
+    <Compile Include="EmrRecord\EmrRecordDAO.cs" />
+    <Compile Include="EmrRecord\EmrRecordDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrRecord\EmrRecordDelete.cs" />
+    <Compile Include="EmrRecord\EmrRecordGet.cs" />
+    <Compile Include="EmrRecord\EmrRecordGetByCode.cs" />
+    <Compile Include="EmrRecord\EmrRecordGetDicByCode.cs" />
+    <Compile Include="EmrRecord\EmrRecordTruncate.cs" />
+    <Compile Include="EmrRecord\EmrRecordUpdate.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheck.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckExistsCode.cs" />
+    <Compile Include="EmrRelation\EmrRelationCreate.cs" />
+    <Compile Include="EmrRelation\EmrRelationDAO.cs" />
+    <Compile Include="EmrRelation\EmrRelationDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrRelation\EmrRelationDelete.cs" />
+    <Compile Include="EmrRelation\EmrRelationGet.cs" />
+    <Compile Include="EmrRelation\EmrRelationGetByCode.cs" />
+    <Compile Include="EmrRelation\EmrRelationGetDicByCode.cs" />
+    <Compile Include="EmrRelation\EmrRelationTruncate.cs" />
+    <Compile Include="EmrRelation\EmrRelationUpdate.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenCheck.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenCreate.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenDAO.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenDelete.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenGet.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenTruncate.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenUpdate.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheck.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCreate.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowDAO.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowDAOPlus_Full_NoCode.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowDelete.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowGet.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowGetView.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowGetViewById.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowTruncate.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowUpdate.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheck.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckExistsLoginname.cs" />
+    <Compile Include="EmrSigner\EmrSignerCreate.cs" />
+    <Compile Include="EmrSigner\EmrSignerDAO.cs" />
+    <Compile Include="EmrSigner\EmrSignerDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrSigner\EmrSignerDelete.cs" />
+    <Compile Include="EmrSigner\EmrSignerGet.cs" />
+    <Compile Include="EmrSigner\EmrSignerGetByLoginname.cs" />
+    <Compile Include="EmrSigner\EmrSignerGetDicByCode.cs" />
+    <Compile Include="EmrSigner\EmrSignerTruncate.cs" />
+    <Compile Include="EmrSigner\EmrSignerUpdate.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheck.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCreate.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserDAO.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserDelete.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserGet.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserTruncate.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserUpdate.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheck.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCreate.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderDAO.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderDAOPlus_Full_NoCode.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderDelete.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderGet.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderGetView.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderGetViewById.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderTruncate.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderUpdate.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheck.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckExistsCode.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCreate.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempDAO.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempDAOPlus_Full_NoView.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempDelete.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempGet.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempGetByCode.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempGetDicByCode.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempTruncate.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempUpdate.cs" />
+    <Compile Include="EmrSign\EmrSignCheck.cs" />
+    <Compile Include="EmrSign\EmrSignCreate.cs" />
+    <Compile Include="EmrSign\EmrSignDAO.cs" />
+    <Compile Include="EmrSign\EmrSignDAOPlus_Full_NoCode.cs" />
+    <Compile Include="EmrSign\EmrSignDelete.cs" />
+    <Compile Include="EmrSign\EmrSignGet.cs" />
+    <Compile Include="EmrSign\EmrSignGetView.cs" />
+    <Compile Include="EmrSign\EmrSignGetViewById.cs" />
+    <Compile Include="EmrSign\EmrSignTruncate.cs" />
+    <Compile Include="EmrSign\EmrSignUpdate.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheck.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckExistsCode.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCreate.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentDAO.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentDAOPlus_Full.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentDelete.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentGet.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentGetByCode.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentGetDicByCode.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentGetView.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentGetViewByCode.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentGetViewById.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentTruncate.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentUpdate.cs" />
+    <Compile Include="EmrVersion\EmrVersionCheck.cs" />
+    <Compile Include="EmrVersion\EmrVersionCreate.cs" />
+    <Compile Include="EmrVersion\EmrVersionDAO.cs" />
+    <Compile Include="EmrVersion\EmrVersionDelete.cs" />
+    <Compile Include="EmrVersion\EmrVersionGet.cs" />
+    <Compile Include="EmrVersion\EmrVersionTruncate.cs" />
+    <Compile Include="EmrVersion\EmrVersionUpdate.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheck.cs" />
+    <Compile Include="EmrViewer\EmrViewerCreate.cs" />
+    <Compile Include="EmrViewer\EmrViewerDAO.cs" />
+    <Compile Include="EmrViewer\EmrViewerDAOPlus_Full_NoCode.cs" />
+    <Compile Include="EmrViewer\EmrViewerDelete.cs" />
+    <Compile Include="EmrViewer\EmrViewerGet.cs" />
+    <Compile Include="EmrViewer\EmrViewerGetView.cs" />
+    <Compile Include="EmrViewer\EmrViewerGetViewById.cs" />
+    <Compile Include="EmrViewer\EmrViewerTruncate.cs" />
+    <Compile Include="EmrViewer\EmrViewerUpdate.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sql\SqlBuildResult.cs" />
+    <Compile Include="Sql\SqlDAO.cs" />
+    <Compile Include="Sql\SqlExecute.cs" />
+    <Compile Include="Sql\SqlHelper.cs" />
+    <Compile Include="StagingObject\EmrDocumentPairRuleSO.cs" />
+    <Compile Include="StagingObject\EmrDocumentScanedSO_Full.cs" />
+    <Compile Include="StagingObject\EmrExamCategorySO.cs" />
+    <Compile Include="StagingObject\EmrMediaDocTypeSO.cs" />
+    <Compile Include="StagingObject\EmrPatientCertificateSO.cs" />
+    <Compile Include="StagingObject\EmrAttachmentSO.cs" />
+    <Compile Include="StagingObject\EmrDeviceSO.cs" />
+    <Compile Include="StagingObject\EmrDocumentContentSO.cs" />
+    <Compile Include="StagingObject\EmrDocumentGroupSO.cs" />
+    <Compile Include="StagingObject\EmrOfflineSignSO.cs" />
+    <Compile Include="StagingObject\EmrConfigSO.cs" />
+    <Compile Include="StagingObject\EmrBusinessSO.cs" />
+    <Compile Include="StagingObject\EmrDocumentSO_Full.cs" />
+    <Compile Include="StagingObject\EmrDocumentTypeSO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StagingObject\EmrFlowSO.cs" />
+    <Compile Include="StagingObject\EmrPatientSignAuthSO.cs" />
+    <Compile Include="StagingObject\EmrRecordDataSO.cs" />
+    <Compile Include="StagingObject\EmrRecordSO.cs" />
+    <Compile Include="StagingObject\EmrRecordTypeSO.cs" />
+    <Compile Include="StagingObject\EmrRelationSO.cs" />
+    <Compile Include="StagingObject\EmrSignerAuthTokenSO.cs" />
+    <Compile Include="StagingObject\EmrSignerFlowSO.cs" />
+    <Compile Include="StagingObject\EmrSignerSO.cs" />
+    <Compile Include="StagingObject\EmrSignFlowUserSO.cs" />
+    <Compile Include="StagingObject\EmrSignOrderSO.cs" />
+    <Compile Include="StagingObject\EmrSignSO.cs" />
+    <Compile Include="StagingObject\EmrSignTempSO.cs" />
+    <Compile Include="StagingObject\EmrTreatmentSO.cs" />
+    <Compile Include="StagingObject\EmrVersionSO.cs" />
+    <Compile Include="StagingObject\EmrViewerSO.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EMR.EFMODEL\EMR.EFMODEL.csproj">
+      <Project>{9c9c745c-8896-465e-ba16-8ad5b0cab344}</Project>
+      <Name>EMR.EFMODEL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.SDO\EMR.SDO.csproj">
+      <Project>{cb89d54b-5080-48a5-a4cf-12a6e379ff9e}</Project>
+      <Name>EMR.SDO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

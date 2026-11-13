@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6C481DC3-9C56-46BF-B07A-3106CE700AE1}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EMR.Filter</RootNamespace>
+    <AssemblyName>EMR.Filter</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="EmrDocumentPairRuleFilter.cs" />
+    <Compile Include="EmrDocumentPairRuleViewFilter.cs" />
+    <Compile Include="EmrDocumentScanedFilter.cs" />
+    <Compile Include="EmrExamCategoryFilter.cs" />
+    <Compile Include="EmrExamCategoryViewFilter.cs" />
+    <Compile Include="EmrMediaDocTypeFilter.cs" />
+    <Compile Include="EmrPatientCertificateFilter.cs" />
+    <Compile Include="EmrDocumentCountByHisCodeFilter.cs" />
+    <Compile Include="EmrPatientSignAuthFilter.cs" />
+    <Compile Include="EmrSignerAuthTokenFilter.cs" />
+    <Compile Include="EmrSignFlowUserFilter.cs" />
+    <Compile Include="EmrSignOrderViewFilter.cs" />
+    <Compile Include="EmrSignTempFilter.cs" />
+    <Compile Include="EmrSignOrderFilter.cs" />
+    <Compile Include="EmrAttachmentFilter.cs" />
+    <Compile Include="EmrDeviceFilter.cs" />
+    <Compile Include="EmrDocumentContentFilter.cs" />
+    <Compile Include="EmrDocumentCountFilter.cs" />
+    <Compile Include="EmrDocumentGroupFilter.cs" />
+    <Compile Include="EmrDocumentPatientFilter.cs" />
+    <Compile Include="EmrDocumentWatermarkFilter.cs" />
+    <Compile Include="EmrOfflineSignFilter.cs" />
+    <Compile Include="EmrConfigFilter.cs" />
+    <Compile Include="EmrBusinessFilter.cs" />
+    <Compile Include="EmrDocumentFilter.cs" />
+    <Compile Include="EmrDocumentMergeViewFilter.cs" />
+    <Compile Include="EmrDocumentTypeFilter.cs" />
+    <Compile Include="EmrDocumentViewFilter.cs" />
+    <Compile Include="EmrFlowFilter.cs" />
+    <Compile Include="EmrFlowViewFilter.cs" />
+    <Compile Include="EmrRecordDataFilter.cs" />
+    <Compile Include="EmrRecordFilter.cs" />
+    <Compile Include="EmrRecordTypeFilter.cs" />
+    <Compile Include="EmrRelationFilter.cs" />
+    <Compile Include="EmrSignerFilter.cs" />
+    <Compile Include="EmrSignerFlowFilter.cs" />
+    <Compile Include="EmrSignerFlowViewFilter.cs" />
+    <Compile Include="EmrSignFilter.cs" />
+    <Compile Include="EmrSignViewFilter.cs" />
+    <Compile Include="EmrTreatmentFilter.cs" />
+    <Compile Include="EmrTreatmentViewFilter.cs" />
+    <Compile Include="EmrVersionFilter.cs" />
+    <Compile Include="EmrViewerFilter.cs" />
+    <Compile Include="EmrViewerViewFilter.cs" />
+    <Compile Include="FilterBase.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9C9C745C-8896-465E-BA16-8AD5B0CAB344}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EMR.EFMODEL</RootNamespace>
+    <AssemblyName>EMR.EFMODEL</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DataModels\DataModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\DataModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\DataModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_ATTACHMENT.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_BUSINESS.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_CONFIG.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DEVICE.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT_CONTENT.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT_GROUP.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT_PAIR_RULE.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT_PENDING_SIGNER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT_SCANED.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_DOCUMENT_TYPE.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_EXAM_CATEGORY.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_FLOW.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_MEDIA_DOC_TYPE.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_OFFLINE_SIGN.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_PATIENT_CERTIFICATE.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_PATIENT_SIGN_AUTH.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_RECORD.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_RECORD_DATA.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_RECORD_TYPE.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_RELATION.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGN.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGNER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGNER_AUTH_TOKEN.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGNER_FLOW.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGN_FLOW_USER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGN_ORDER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_SIGN_TEMP.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_TREATMENT.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_VERSION.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\EMR_VIEWER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_DOCUMENT.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_FLOW.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_SIGN.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_SIGNER_FLOW.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_SIGN_ORDER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_TREATMENT.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\V_EMR_VIEWER.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Decorator\AppCreatorDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\AppModifierDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\CreatorDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\DenyUpdateDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\EmrPatientCertificate.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDocumentPairRule.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDocumentScaned.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrExamCategory.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrMediaDocType.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSignerAuthToken.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSignFlowUser.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSignTemp.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSignOrder.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDevice.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrConfig.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrBusiness.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDocument.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDocumentContent.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDocumentGroup.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrDocumentType.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrFlow.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrRecord.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrRecordData.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrRecordType.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrRelation.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSign.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSigner.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrSignerFlow.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrTreatment.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrVersion.cs" />
+    <Compile Include="Decorator\DenyUpdateDecoratorLoad\LoadEmrViewer.cs" />
+    <Compile Include="Decorator\DummyDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\DummyDecoratorLoad\LoadEmrDocument.cs" />
+    <Compile Include="Decorator\DummyDecoratorLoad\LoadEmrDocumentGroup.cs" />
+    <Compile Include="Decorator\DummyDecoratorLoad\LoadEmrRecord.cs" />
+    <Compile Include="Decorator\GroupCodeDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\IsActiveDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\IsDeleteDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Decorator\ModifierDecorator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="DataModels\DataModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DataModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DataModels\DataModel.edmx.diagram">
+      <DependentUpon>DataModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DataModels\DataModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DataModel.edmx</DependentUpon>
+      <LastGenOutput>DataModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DataModels\DataModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DataModel.edmx</DependentUpon>
+      <LastGenOutput>DataModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

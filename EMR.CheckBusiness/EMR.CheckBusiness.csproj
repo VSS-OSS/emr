@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2D4DB6F1-E9FC-4A5E-A24C-7023A92B99E6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EMR.CheckBusiness</RootNamespace>
+    <AssemblyName>EMR.CheckBusiness</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BVTimHN">
+      <HintPath>..\..\..\RELEASE\Inventec.Sign\BVTimHN\BVTimHN.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Backend.MANAGER">
+      <HintPath>..\..\..\RELEASE\Inventec.Backend\Inventec.Backend.MANAGER\Inventec.Backend.MANAGER.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Logging">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Logging\Inventec.Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.TypeConvert, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.TypeConvert\Inventec.Common.TypeConvert.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.WebApiClient">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.WebApiClient\Inventec.Common.WebApiClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Core">
+      <HintPath>..\..\..\RELEASE\Inventec.Core\Inventec.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Token.ResourceSystem, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Token\Inventec.Token.ResourceSystem\Inventec.Token.ResourceSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.3.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Library packages\itextsharp\5.5.3.0\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Library packages\Newtonsoft.Json.6.0.8\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SDA.EFMODEL">
+      <HintPath>..\..\..\RELEASE\SDA\SDA.EFMODEL.dll</HintPath>
+    </Reference>
+    <Reference Include="SDA.Filter">
+      <HintPath>..\..\..\RELEASE\SDA\SDA.Filter.dll</HintPath>
+    </Reference>
+    <Reference Include="SDA.SDO">
+      <HintPath>..\..\..\RELEASE\SDA\SDA.SDO.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifyCode.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifyId.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocumentPairRule\EmrDocumentPairRuleCheckVerifySaveAll.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheckVerifyCode.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheckVerifyId.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDocumentScaned\EmrDocumentScanedCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyOutSideTreatment.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifyCode.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifyConstraint.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifyId.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifyIsLock.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifyValidData.cs" />
+    <Compile Include="EmrExamCategory\EmrExamCategoryCheckVerifySaveAll.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyValidData.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckVerifyConstraint.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckVerifyId.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckVerifyIsLock.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrMediaDocType\EmrMediaDocTypeCheckVerifyValidData.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCheckVerifyConstraint.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCheckVerifyId.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCheckVerifyIsLock.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrPatientCertificate\EmrPatientCertificateCheckVerifyValidData.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyDuplicate.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsDisissued.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsIssued.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyMustCancelBeforeDelete.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenCheckVerifyId.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSignerAuthToken\EmrSignerAuthTokenCheckVerifyValidData.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyLoginname.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyValidHsmUserCode.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheckVerifyCode.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheckVerifyConstraint.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheckVerifyId.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheckVerifyIsLock.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSignFlowUser\EmrSignFlowUserCheckVerifyValidData.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyCode.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyConstraint.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyId.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyIsLock.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSignTemp\EmrSignTempCheckVerifyValidData.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheckVerifyConstraint.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheckVerifyDuplicate.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheckVerifyId.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheckVerifyIsLock.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSignOrder\EmrSignOrderCheckVerifyValidData.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentCheckVerifyId.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentCheckVerifyIsLock.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrAttachment\EmrAttachmentCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCheckVerifyId.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDocumentContent\EmrDocumentContentCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckVerifyId.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDocumentGroup\EmrDocumentGroupCheckVerifyValidData.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyCode.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyId.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDevice\EmrDeviceCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsNotDelete.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsNoWaiting.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsNotFailed.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyCode.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCheckVerifyConstraint.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCheckVerifyId.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCheckVerifyIsLock.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrOfflineSign\EmrOfflineSignCheckVerifyValidData.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyKey.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyConstraint.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyExistsKey.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyId.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyIsLock.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrConfig\EmrConfigCheckVerifyValidData.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyCode.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyExistsNumOrder.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyIsAllowSign.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyConstraint.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyId.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyIsLock.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrRecordType\EmrRecordTypeCheckVerifyValidData.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheckVerifyConstraint.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheckVerifyId.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheckVerifyIsLock.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrRecordData\EmrRecordDataCheckVerifyValidData.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyConstraint.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyId.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyIsLock.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrRecord\EmrRecordCheckVerifyValidData.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckVerifyIsLock.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckVerifyConstraint.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckVerifyId.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrRelation\EmrRelationCheckVerifyValidData.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheckVerifyConstraint.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheckVerifyId.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheckVerifyIsLock.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSignerFlow\EmrSignerFlowCheckVerifyValidData.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyConstraint.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyId.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyIsLock.cs" />
+    <Compile Include="EmrFlow\EmrFlowCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyConstraint.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyId.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyIsLock.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrBusiness\EmrBusinessCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsCreator.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyHasNoSign.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyExistsLoginname.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyDeleteDocument.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyIsSigned.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyPatient.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyLoginname.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyIsUnFinish.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyHasVersion.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyIsUnSigned.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyIsNoReject.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyHasNoVersion.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyDuplicate.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyNumOrderSign.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyPatientAllowSign.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyDescriptionLength.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyApprovalSign.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyApprovalStore.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyHasNoStoreTime.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyCode.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyHasStoreWithKeyConfig.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyUnapprovalSign.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyIsUnReject.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyIsUnApprove.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyConstraint.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyId.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyIsLock.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrViewer\EmrViewerCheckVerifyValidData.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyConstraint.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyId.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyIsLock.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrTreatment\EmrTreatmentCheckVerifyValidData.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyConstraint.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyId.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyIsLock.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSigner\EmrSignerCheckVerifyValidData.cs" />
+    <Compile Include="EmrVersion\EmrVersionCheckVerifyConstraint.cs" />
+    <Compile Include="EmrVersion\EmrVersionCheckVerifyId.cs" />
+    <Compile Include="EmrVersion\EmrVersionCheckVerifyIsLock.cs" />
+    <Compile Include="EmrVersion\EmrVersionCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrVersion\EmrVersionCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckVerifyId.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDocumentType\EmrDocumentTypeCheckVerifyValidData.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyConstraint.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyExistsCode.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyId.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsLock.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrDocument\EmrDocumentCheckVerifyValidData.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyConstraint.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyId.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyIsLock.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyIsUnlock.cs" />
+    <Compile Include="EmrSign\EmrSignCheckVerifyValidData.cs" />
+    <Compile Include="License\LicenseCheck.cs" />
+    <Compile Include="License\LicenseProcessor.cs" />
+    <Compile Include="License\RsaHashProcessor.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EMR.ApiConsumerManager\EMR.ApiConsumerManager.csproj">
+      <Project>{e28e8957-3038-478a-a3ed-22af9e6b82b1}</Project>
+      <Name>EMR.ApiConsumerManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.ConfigManager\EMR.ConfigManager.csproj">
+      <Project>{a51dac80-0bc7-4907-9458-a2e2253a660d}</Project>
+      <Name>EMR.ConfigManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.DAO\EMR.DAO.csproj">
+      <Project>{32cad909-6581-436c-b287-fac52624f9dc}</Project>
+      <Name>EMR.DAO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.EFMODEL\EMR.EFMODEL.csproj">
+      <Project>{9c9c745c-8896-465e-ba16-8ad5b0cab344}</Project>
+      <Name>EMR.EFMODEL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.Filter\EMR.Filter.csproj">
+      <Project>{6c481dc3-9c56-46bf-b07a-3106ce700ae1}</Project>
+      <Name>EMR.Filter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.GetManager\EMR.GetManager.csproj">
+      <Project>{d935baff-ec6c-4923-8b98-f6ea0f034650}</Project>
+      <Name>EMR.GetManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryBug\EMR.LibraryBug.csproj">
+      <Project>{14eb9cfc-ee4c-4ee2-a928-d63fad342548}</Project>
+      <Name>EMR.LibraryBug</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryMessage\EMR.LibraryMessage.csproj">
+      <Project>{9d376d2d-3c3b-4f13-9b65-2e449448e6a6}</Project>
+      <Name>EMR.LibraryMessage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.SDO\EMR.SDO.csproj">
+      <Project>{cb89d54b-5080-48a5-a4cf-12a6e379ff9e}</Project>
+      <Name>EMR.SDO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.TDO\EMR.TDO.csproj">
+      <Project>{389ab599-95f5-4233-92ec-5cf04316e5d3}</Project>
+      <Name>EMR.TDO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.UTILITY\EMR.UTILITY.csproj">
+      <Project>{da6e2a8c-ca34-462e-9321-cfa5d6912bce}</Project>
+      <Name>EMR.UTILITY</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IMSys.DbConfig.EMR_RS\IMSys.DbConfig.EMR_RS.csproj">
+      <Project>{40c3f44a-854d-4051-ad2b-9af79e74e3a8}</Project>
+      <Name>IMSys.DbConfig.EMR_RS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,3395 @@
+{
+	"info": {
+		"_postman_id": "emr-api-full-test-collection-2024",
+		"name": "EMR API - Full Test Collection",
+		"description": "Bộ test đầy đủ cho 26 module API của hệ thống Bệnh Án Điện Tử (EMR).\n\nBase URL mặc định: http://localhost:5000\n\nMọi POST request gửi JSON body với format: { \"ApiData\": {...}, \"CommonParam\": { \"Start\": 0, \"Limit\": 50 } }\nMọi GET request gửi query parameters.\n\nDữ liệu test sử dụng tiếng Việt thực tế.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "01. EmrMediaDocType",
+			"description": "Quản lý loại tài liệu media (X-quang, CT, Siêu âm, Xét nghiệm...)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách loại media",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrMediaDocType/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrMediaDocType", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo loại media mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"MEDIA_DOC_TYPE_CODE\": \"MRI\",\n    \"MEDIA_DOC_TYPE_NAME\": \"Cộng hưởng từ (MRI)\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrMediaDocType/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrMediaDocType", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật loại media",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 5,\n    \"MEDIA_DOC_TYPE_CODE\": \"MRI\",\n    \"MEDIA_DOC_TYPE_NAME\": \"Chụp cộng hưởng từ (MRI) - cập nhật\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrMediaDocType/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrMediaDocType", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa loại media",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 5\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrMediaDocType/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrMediaDocType", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa loại media",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 5\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrMediaDocType/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrMediaDocType", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa loại media",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrMediaDocType/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrMediaDocType", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "02. EmrDocumentType",
+			"description": "Quản lý loại tài liệu (Toa thuốc, Phiếu theo dõi, Biên bản hội chẩn...)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách loại tài liệu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentType/Get?IS_ACTIVE=1&KEY_WORD=toa&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentType", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "KEY_WORD", "value": "toa" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo loại tài liệu mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DOCUMENT_TYPE_CODE\": \"PHIEU_XN\",\n    \"DOCUMENT_TYPE_NAME\": \"Phiếu xét nghiệm\",\n    \"IS_MULTI_SIGN\": 1,\n    \"IS_SIGN_PARALLEL\": 0,\n    \"PATIENT_MUST_SIGN\": 0,\n    \"IS_ALLOW_PATIENT_ISSUE\": 1,\n    \"VIEW_ZOOM_PERCENT\": 100,\n    \"IS_MANDATORY\": 0,\n    \"NUM_ORDER\": 10\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentType/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentType", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật loại tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 25,\n    \"DOCUMENT_TYPE_CODE\": \"PHIEU_XN\",\n    \"DOCUMENT_TYPE_NAME\": \"Phiếu xét nghiệm cập nhật\",\n    \"IS_MULTI_SIGN\": 1,\n    \"IS_SIGN_PARALLEL\": 1,\n    \"PATIENT_MUST_SIGN\": 0,\n    \"IS_ALLOW_PATIENT_ISSUE\": 1,\n    \"VIEW_ZOOM_PERCENT\": 120,\n    \"IS_MANDATORY\": 1,\n    \"NUM_ORDER\": 10,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentType/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentType", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa loại tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 25\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentType/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentType", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa loại tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 25\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentType/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentType", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa loại tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 25\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentType/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentType", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "03. EmrDocumentGroup",
+			"description": "Quản lý nhóm tài liệu (phân cấp dạng cây, gắn với loại media)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách nhóm tài liệu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentGroup/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentGroup", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo nhóm tài liệu mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DOCUMENT_GROUP_CODE\": \"XQ_NGUC\",\n    \"DOCUMENT_GROUP_NAME\": \"X-quang ngực thẳng\",\n    \"PARENT_ID\": null,\n    \"IS_LEAF\": 1,\n    \"MEDIA_DOC_TYPE_ID\": 1,\n    \"NUM_ORDER\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentGroup/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentGroup", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật nhóm tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 10,\n    \"DOCUMENT_GROUP_CODE\": \"XQ_NGUC\",\n    \"DOCUMENT_GROUP_NAME\": \"X-quang ngực thẳng - cập nhật\",\n    \"PARENT_ID\": null,\n    \"IS_LEAF\": 1,\n    \"MEDIA_DOC_TYPE_ID\": 1,\n    \"NUM_ORDER\": 1,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentGroup/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentGroup", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa nhóm tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 10\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentGroup/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentGroup", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa nhóm tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 10\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentGroup/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentGroup", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa nhóm tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentGroup/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentGroup", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "04. EmrRelation",
+			"description": "Quản lý danh mục mối quan hệ (Cha, Mẹ, Vợ, Chồng, Con...)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách mối quan hệ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get - Tìm chính xác theo CODE",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Get?RELATION_CODE__EXACT=CHA",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Get"],
+							"query": [
+								{ "key": "RELATION_CODE__EXACT", "value": "CHA" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get - Tìm bằng keyword",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Get?KEY_WORD=cha&IS_ACTIVE=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Get"],
+							"query": [
+								{ "key": "KEY_WORD", "value": "cha" },
+								{ "key": "IS_ACTIVE", "value": "1" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo mối quan hệ mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"RELATION_CODE\": \"CHAU\",\n    \"RELATION_NAME\": \"Cháu\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật mối quan hệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 9,\n    \"RELATION_CODE\": \"CHAU\",\n    \"RELATION_NAME\": \"Cháu (nội/ngoại)\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa mối quan hệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 9\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa mối quan hệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 9\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa mối quan hệ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 9\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRelation/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRelation", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "05. EmrDocumentContent",
+			"description": "Quản lý nội dung tài liệu (URL file, thứ tự trang)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách nội dung tài liệu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentContent/Get?DOCUMENT_ID=100&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentContent", "Get"],
+							"query": [
+								{ "key": "DOCUMENT_ID", "value": "100" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo nội dung tài liệu mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DOCUMENT_ID\": 100,\n    \"URL\": \"/emr/documents/100/content_page_1.pdf\",\n    \"NUM_ORDER\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentContent/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentContent", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật nội dung tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 200,\n    \"DOCUMENT_ID\": 100,\n    \"URL\": \"/emr/documents/100/content_page_1_v2.pdf\",\n    \"NUM_ORDER\": 1,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentContent/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentContent", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa nội dung tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 200\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentContent/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentContent", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa nội dung tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 200\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentContent/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentContent", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa nội dung tài liệu",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 200\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentContent/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentContent", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "06. EmrVersion",
+			"description": "Quản lý phiên bản tài liệu (mỗi lần ký tạo 1 version mới)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách phiên bản",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrVersion/Get?DOCUMENT_ID=100&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrVersion", "Get"],
+							"query": [
+								{ "key": "DOCUMENT_ID", "value": "100" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo phiên bản mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DOCUMENT_ID\": 100,\n    \"URL\": \"/emr/versions/100/v1_signed.pdf\",\n    \"JSON_URL\": \"/emr/versions/100/v1_data.json\",\n    \"XML_URL\": \"/emr/versions/100/v1_data.xml\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrVersion/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrVersion", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật phiên bản",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50,\n    \"DOCUMENT_ID\": 100,\n    \"URL\": \"/emr/versions/100/v1_signed_updated.pdf\",\n    \"JSON_URL\": \"/emr/versions/100/v1_data_updated.json\",\n    \"XML_URL\": \"/emr/versions/100/v1_data_updated.xml\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrVersion/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrVersion", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa phiên bản",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrVersion/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrVersion", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa phiên bản",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrVersion/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrVersion", "Unlock"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "07. EmrAttachment",
+			"description": "Quản lý file đính kèm trong hồ sơ bệnh án (ảnh chụp, PDF, tài liệu...)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách file đính kèm",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/Get?DOCUMENT_ID=100&IS_ACTIVE=1&Start=0&Limit=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "Get"],
+							"query": [
+								{ "key": "DOCUMENT_ID", "value": "100" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "20" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo file đính kèm (Base64)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DOCUMENT_ID\": 100,\n    \"ATTACHMENT_NAME\": \"Kết quả xét nghiệm máu\",\n    \"ATTACHMENT_URL\": \"/emr/attachments/100/ket_qua_xn_mau.pdf\",\n    \"EXTENSION\": \"pdf\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateWithFile - Tạo file đính kèm (multipart upload)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "DOCUMENT_ID", "value": "100", "type": "text" },
+								{ "key": "ATTACHMENT_NAME", "value": "Ảnh X-quang ngực", "type": "text" },
+								{ "key": "file", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/CreateWithFile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "CreateWithFile"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật file đính kèm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 300,\n    \"DOCUMENT_ID\": 100,\n    \"ATTACHMENT_NAME\": \"Kết quả xét nghiệm máu - bổ sung\",\n    \"ATTACHMENT_URL\": \"/emr/attachments/100/ket_qua_xn_mau_v2.pdf\",\n    \"EXTENSION\": \"pdf\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa file đính kèm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 300\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa file đính kèm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 300\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa file đính kèm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 300\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrAttachment/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrAttachment", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "08. EmrDocumentScaned",
+			"description": "Quản lý tài liệu scan trong hồ sơ bệnh án",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách tài liệu scan",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/Get?TREATMENT_CODE=TRT_2024_001&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "Get"],
+							"query": [
+								{ "key": "TREATMENT_CODE", "value": "TRT_2024_001" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo tài liệu scan mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"TREATMENT_CODE\": \"TRT_2024_001\",\n    \"URL\": \"/emr/scaned/TRT_2024_001/scan_benh_an_001.pdf\",\n    \"FILE_NAME\": \"Bệnh án nhập viện - Nguyễn Văn An\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật tài liệu scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 400,\n    \"TREATMENT_CODE\": \"TRT_2024_001\",\n    \"URL\": \"/emr/scaned/TRT_2024_001/scan_benh_an_001_v2.pdf\",\n    \"FILE_NAME\": \"Bệnh án nhập viện - Nguyễn Văn An (bổ sung)\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa tài liệu scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 400\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa tài liệu scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 400\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa tài liệu scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 400\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "ScanByTreatment - Scan theo đợt điều trị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"TREATMENT_CODE\": \"TRT_2024_001\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDocumentScaned/ScanByTreatment",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDocumentScaned", "ScanByTreatment"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "09. EmrRecordType",
+			"description": "Quản lý loại hồ sơ lưu trữ",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách loại hồ sơ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordType/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordType", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo loại hồ sơ mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"RECORD_TYPE_CODE\": \"HSBA_NOI_TRU\",\n    \"RECORD_TYPE_NAME\": \"Hồ sơ bệnh án nội trú\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordType/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordType", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật loại hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 5,\n    \"RECORD_TYPE_CODE\": \"HSBA_NOI_TRU\",\n    \"RECORD_TYPE_NAME\": \"Hồ sơ bệnh án nội trú - cập nhật\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordType/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordType", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa loại hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 5\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordType/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordType", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa loại hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 5\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordType/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordType", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa loại hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordType/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordType", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "10. EmrRecord",
+			"description": "Quản lý hồ sơ lưu trữ (gắn với đợt điều trị)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách hồ sơ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecord/Get?TREATMENT_ID=1000&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecord", "Get"],
+							"query": [
+								{ "key": "TREATMENT_ID", "value": "1000" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo hồ sơ mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"RECORD_CODE\": \"REC_2024_001\",\n    \"RECORD_NAME\": \"Hồ sơ bệnh án - Nguyễn Văn An\",\n    \"RECORD_TYPE_ID\": 1,\n    \"TREATMENT_ID\": 1000\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecord/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecord", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 500,\n    \"RECORD_CODE\": \"REC_2024_001\",\n    \"RECORD_NAME\": \"Hồ sơ bệnh án - Nguyễn Văn An (bổ sung)\",\n    \"RECORD_TYPE_ID\": 1,\n    \"TREATMENT_ID\": 1000,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecord/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecord", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 500\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecord/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecord", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 500\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecord/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecord", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 500\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecord/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecord", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "11. EmrRecordData",
+			"description": "Quản lý dữ liệu hồ sơ (key-value metadata)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách dữ liệu hồ sơ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordData/Get?RECORD_ID=500&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordData", "Get"],
+							"query": [
+								{ "key": "RECORD_ID", "value": "500" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo dữ liệu hồ sơ mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"RECORD_ID\": 500,\n    \"KEY\": \"CHAN_DOAN_CHINH\",\n    \"VALUE\": \"Viêm phổi do vi khuẩn\",\n    \"DESCRIPTION\": \"Chẩn đoán chính khi nhập viện\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordData/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordData", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật dữ liệu hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 600,\n    \"RECORD_ID\": 500,\n    \"KEY\": \"CHAN_DOAN_CHINH\",\n    \"VALUE\": \"Viêm phổi do vi khuẩn - J18.9\",\n    \"DESCRIPTION\": \"Chẩn đoán chính khi nhập viện (cập nhật ICD)\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordData/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordData", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa dữ liệu hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 600\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordData/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordData", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa dữ liệu hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 600\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordData/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordData", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa dữ liệu hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 600\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrRecordData/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrRecordData", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "12. EmrTreatment",
+			"description": "Quản lý đợt điều trị / hồ sơ bệnh án - Module trung tâm nhất của hệ thống EMR",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách đợt điều trị",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "GetView - Lấy danh sách kèm thống kê",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/GetView?IS_ACTIVE=1&PATIENT_CODE=BN_001&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "GetView"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "PATIENT_CODE", "value": "BN_001" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo đợt điều trị mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"TREATMENT_CODE\": \"TRT_2024_001\",\n    \"PATIENT_CODE\": \"BN_001\",\n    \"FIRST_NAME\": \"An\",\n    \"LAST_NAME\": \"Nguyễn Văn\",\n    \"DOB\": 631152000,\n    \"GENDER_CODE\": \"01\",\n    \"GENDER_NAME\": \"Nam\",\n    \"IN_TIME\": 1700000000,\n    \"IN_DATE\": 1700000000,\n    \"CURRENT_DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"CURRENT_DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\",\n    \"BRANCH_CODE\": \"BV_001\",\n    \"TREATMENT_TYPE_CODE\": \"NOI_TRU\",\n    \"TREATMENT_TYPE_NAME\": \"Nội trú\",\n    \"ICD_CODE\": \"J18.9\",\n    \"ICD_NAME\": \"Viêm phổi, không xác định\",\n    \"HEIN_CARD_NUMBER\": \"DN4010100123456\",\n    \"PATIENT_TYPE_CODE\": \"BHYT\",\n    \"PATIENT_TYPE_NAME\": \"Bảo hiểm y tế\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateOrUpdate - Tạo hoặc cập nhật đợt điều trị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"TREATMENT_CODE\": \"TRT_2024_002\",\n    \"PATIENT_CODE\": \"BN_002\",\n    \"FIRST_NAME\": \"Bình\",\n    \"LAST_NAME\": \"Trần Thị\",\n    \"DOB\": 694224000,\n    \"GENDER_CODE\": \"02\",\n    \"GENDER_NAME\": \"Nữ\",\n    \"IN_TIME\": 1700100000,\n    \"IN_DATE\": 1700100000,\n    \"CURRENT_DEPARTMENT_CODE\": \"KHOA_NGOAI\",\n    \"CURRENT_DEPARTMENT_NAME\": \"Khoa Ngoại\",\n    \"BRANCH_CODE\": \"BV_001\",\n    \"TREATMENT_TYPE_CODE\": \"NOI_TRU\",\n    \"TREATMENT_TYPE_NAME\": \"Nội trú\",\n    \"ICD_CODE\": \"I10\",\n    \"ICD_NAME\": \"Tăng huyết áp vô căn (nguyên phát)\",\n    \"CARD_CODE\": \"079092001234\",\n    \"CCCD_NUMBER\": \"079092001234\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/CreateOrUpdate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "CreateOrUpdate"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật đợt điều trị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 1000,\n    \"TREATMENT_CODE\": \"TRT_2024_001\",\n    \"PATIENT_CODE\": \"BN_001\",\n    \"FIRST_NAME\": \"An\",\n    \"LAST_NAME\": \"Nguyễn Văn\",\n    \"DOB\": 631152000,\n    \"GENDER_CODE\": \"01\",\n    \"GENDER_NAME\": \"Nam\",\n    \"IN_TIME\": 1700000000,\n    \"IN_DATE\": 1700000000,\n    \"OUT_TIME\": 1700600000,\n    \"OUT_DATE\": 1700600000,\n    \"CURRENT_DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"CURRENT_DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\",\n    \"BRANCH_CODE\": \"BV_001\",\n    \"ICD_CODE\": \"J18.9\",\n    \"ICD_NAME\": \"Viêm phổi, không xác định\",\n    \"ICD_SUB_CODE\": \"J96.0\",\n    \"ICD_TEXT\": \"Suy hô hấp cấp\",\n    \"TREATMENT_RESULT_CODE\": \"KHOI\",\n    \"TREATMENT_RESULT_NAME\": \"Khỏi\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa đợt điều trị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 1000\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa đợt điều trị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 1000\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa đợt điều trị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 1000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "ApproveSign - Ký duyệt hồ sơ bệnh án",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 1000,\n    \"TREATMENT_CODE\": \"TRT_2024_001\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/ApproveSign",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "ApproveSign"]
+						}
+					}
+				},
+				{
+					"name": "UnapproveSign - Hủy ký duyệt hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 1000,\n    \"TREATMENT_CODE\": \"TRT_2024_001\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/UnapproveSign",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "UnapproveSign"]
+						}
+					}
+				},
+				{
+					"name": "CheckViewer - Kiểm tra quyền xem hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"TREATMENT_ID\": 1000,\n    \"LOGINNAME\": \"bs_nguyen_minh\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrTreatment/CheckViewer",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrTreatment", "CheckViewer"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "13. EmrViewer",
+			"description": "Quản lý quyền xem hồ sơ bệnh án (yêu cầu xem, phê duyệt, từ chối)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách quyền xem",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Get?TREATMENT_ID=1000&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Get"],
+							"query": [
+								{ "key": "TREATMENT_ID", "value": "1000" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "GetView - Lấy danh sách quyền xem kèm thông tin",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/GetView?TREATMENT_ID=1000&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "GetView"],
+							"query": [
+								{ "key": "TREATMENT_ID", "value": "1000" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo yêu cầu xem hồ sơ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"TREATMENT_ID\": 1000,\n    \"REQUEST_LOGINNAME\": \"bs_tran_hoang\",\n    \"REQUEST_USERNAME\": \"TS Trần Hoàng\",\n    \"REQUEST_DEPARTMENT_CODE\": \"KHOA_NGOAI\",\n    \"REQUEST_FINISH_TIME\": 1701000000,\n    \"REASON\": \"Hội chẩn liên khoa cho bệnh nhân Nguyễn Văn An\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateList - Tạo nhiều yêu cầu xem cùng lúc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"TREATMENT_ID\": 1000,\n      \"REQUEST_LOGINNAME\": \"bs_tran_hoang\",\n      \"REQUEST_USERNAME\": \"TS Trần Hoàng\",\n      \"REQUEST_DEPARTMENT_CODE\": \"KHOA_NGOAI\",\n      \"REQUEST_FINISH_TIME\": 1701000000,\n      \"REASON\": \"Hội chẩn liên khoa\"\n    },\n    {\n      \"TREATMENT_ID\": 1000,\n      \"REQUEST_LOGINNAME\": \"pgs_le_hoa\",\n      \"REQUEST_USERNAME\": \"PGS Lê Thị Hoa\",\n      \"REQUEST_DEPARTMENT_CODE\": \"KHOA_NOI\",\n      \"REQUEST_FINISH_TIME\": 1701000000,\n      \"REASON\": \"Nghiên cứu khoa học\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/CreateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "CreateList"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật yêu cầu xem",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 700,\n    \"TREATMENT_ID\": 1000,\n    \"REQUEST_LOGINNAME\": \"bs_tran_hoang\",\n    \"REQUEST_USERNAME\": \"TS Trần Hoàng\",\n    \"REQUEST_DEPARTMENT_CODE\": \"KHOA_NGOAI\",\n    \"REQUEST_FINISH_TIME\": 1702000000,\n    \"REASON\": \"Hội chẩn liên khoa - gia hạn thêm\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Approve - Phê duyệt yêu cầu xem",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 700\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Approve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Approve"]
+						}
+					}
+				},
+				{
+					"name": "Reject - Từ chối yêu cầu xem",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 700,\n    \"REJECT_REASON\": \"Không thuộc phạm vi hội chẩn\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Reject",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Reject"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa quyền xem",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 700\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa quyền xem",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 700\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa quyền xem",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 700\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrViewer/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrViewer", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "14. EmrBusiness",
+			"description": "Quản lý nghiệp vụ ký số (gắn loại tài liệu với luồng ký)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách nghiệp vụ",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo nghiệp vụ mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"BUSINESS_CODE\": \"BIZ_TOA_THUOC\",\n    \"BUSINESS_NAME\": \"Nghiệp vụ ký toa thuốc\",\n    \"DOCUMENT_TYPE_ID\": 3\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateBySdo - Tạo nghiệp vụ kèm luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"BUSINESS_CODE\": \"BIZ_BENH_AN\",\n    \"BUSINESS_NAME\": \"Nghiệp vụ ký bệnh án\",\n    \"DOCUMENT_TYPE_ID\": 7,\n    \"EmrFlows\": [\n      {\n        \"FLOW_CODE\": \"FLOW_BS_DIEU_TRI\",\n        \"FLOW_NAME\": \"Bác sĩ điều trị ký\",\n        \"NUM_ORDER\": 1,\n        \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n      },\n      {\n        \"FLOW_CODE\": \"FLOW_TRUONG_KHOA\",\n        \"FLOW_NAME\": \"Trưởng khoa ký duyệt\",\n        \"NUM_ORDER\": 2,\n        \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n      }\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/CreateBySdo",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "CreateBySdo"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật nghiệp vụ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 10,\n    \"BUSINESS_CODE\": \"BIZ_TOA_THUOC\",\n    \"BUSINESS_NAME\": \"Nghiệp vụ ký toa thuốc - cập nhật\",\n    \"DOCUMENT_TYPE_ID\": 3,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa nghiệp vụ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 10\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa nghiệp vụ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 10\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa nghiệp vụ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrBusiness/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrBusiness", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "15. EmrConfig",
+			"description": "Quản lý cấu hình hệ thống EMR (key-value)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách cấu hình",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/Get?IS_ACTIVE=1&Start=0&Limit=100",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "100" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo cấu hình mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"KEY\": \"MAX_UPLOAD_SIZE_MB\",\n    \"VALUE\": \"50\",\n    \"DESCRIPTION\": \"Dung lượng tối đa cho file upload (MB)\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật cấu hình",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 20,\n    \"KEY\": \"MAX_UPLOAD_SIZE_MB\",\n    \"VALUE\": \"100\",\n    \"DESCRIPTION\": \"Dung lượng tối đa cho file upload (MB) - nâng lên\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "Update"]
+						}
+					}
+				},
+				{
+					"name": "UpdateList - Cập nhật nhiều cấu hình cùng lúc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"ID\": 20,\n      \"KEY\": \"MAX_UPLOAD_SIZE_MB\",\n      \"VALUE\": \"100\",\n      \"DESCRIPTION\": \"Dung lượng tối đa cho file upload (MB)\"\n    },\n    {\n      \"ID\": 21,\n      \"KEY\": \"DEFAULT_ZOOM_PERCENT\",\n      \"VALUE\": \"120\",\n      \"DESCRIPTION\": \"Phần trăm zoom mặc định khi xem tài liệu\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/UpdateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "UpdateList"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa cấu hình",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 20\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa cấu hình",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 20\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa cấu hình",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 20\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "ResetAll - Reset toàn bộ cấu hình về mặc định",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrConfig/ResetAll",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrConfig", "ResetAll"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "16. EmrDevice",
+			"description": "Quản lý thiết bị (đăng ký, gỡ bỏ thiết bị mobile/tablet)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách thiết bị",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrDevice/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDevice", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Register - Đăng ký thiết bị mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DEVICE_CODE\": \"DEV_IPAD_001\",\n    \"DEVICE_NAME\": \"iPad Pro BS Nguyễn Văn Minh\",\n    \"TOKEN_DEVICE\": \"fCm_token_abc123xyz456\",\n    \"DEVICE_TYPE\": \"IOS\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDevice/Register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDevice", "Register"]
+						}
+					}
+				},
+				{
+					"name": "Remove - Gỡ bỏ thiết bị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DEVICE_CODE\": \"DEV_IPAD_001\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDevice/Remove",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDevice", "Remove"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa thiết bị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 30\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDevice/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDevice", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa thiết bị",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 30\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrDevice/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrDevice", "Unlock"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "17. EmrSign",
+			"description": "Quản lý ký số - Module phức tạp nhất (16+ APIs: HSM, USB, SIM CA, từ chối, hủy...)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách ký số",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Get?DOCUMENT_ID=100&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Get"],
+							"query": [
+								{ "key": "DOCUMENT_ID", "value": "100" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "GetView - Lấy danh sách ký số kèm luồng ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/GetView?DOCUMENT_ID=100&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "GetView"],
+							"query": [
+								{ "key": "DOCUMENT_ID", "value": "100" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo yêu cầu ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"DOCUMENT_ID\": 100,\n    \"NUM_ORDER\": 1,\n    \"LOGINNAME\": \"bs_nguyen_minh\",\n    \"USERNAME\": \"BS Nguyễn Văn Minh\",\n    \"TITLE\": \"Bác sĩ điều trị\",\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateList - Tạo nhiều yêu cầu ký cùng lúc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"DOCUMENT_ID\": 100,\n      \"NUM_ORDER\": 1,\n      \"LOGINNAME\": \"bs_nguyen_minh\",\n      \"USERNAME\": \"BS Nguyễn Văn Minh\",\n      \"TITLE\": \"Bác sĩ điều trị\",\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n      \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\"\n    },\n    {\n      \"DOCUMENT_ID\": 100,\n      \"NUM_ORDER\": 2,\n      \"LOGINNAME\": \"bs_tran_hoang\",\n      \"USERNAME\": \"TS Trần Hoàng\",\n      \"TITLE\": \"Trưởng khoa\",\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n      \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/CreateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "CreateList"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật yêu cầu ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 800,\n    \"DOCUMENT_ID\": 100,\n    \"NUM_ORDER\": 1,\n    \"LOGINNAME\": \"bs_nguyen_minh\",\n    \"USERNAME\": \"BS Nguyễn Văn Minh\",\n    \"TITLE\": \"Bác sĩ điều trị chính\",\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Update"]
+						}
+					}
+				},
+				{
+					"name": "UpdateList - Cập nhật nhiều yêu cầu ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"ID\": 800,\n      \"DOCUMENT_ID\": 100,\n      \"NUM_ORDER\": 1,\n      \"LOGINNAME\": \"bs_nguyen_minh\",\n      \"USERNAME\": \"BS Nguyễn Văn Minh\",\n      \"TITLE\": \"Bác sĩ điều trị chính\"\n    },\n    {\n      \"ID\": 801,\n      \"DOCUMENT_ID\": 100,\n      \"NUM_ORDER\": 2,\n      \"LOGINNAME\": \"bs_tran_hoang\",\n      \"USERNAME\": \"TS Trần Hoàng\",\n      \"TITLE\": \"Trưởng khoa\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/UpdateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "UpdateList"]
+						}
+					}
+				},
+				{
+					"name": "SignPdfHsm - Ký PDF bằng HSM",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"EmrDocumentId\": 100,\n    \"EmrSignId\": 800,\n    \"SignTime\": 1700500000,\n    \"CardCode\": \"079090001234\",\n    \"CmndNumber\": \"079090001234\",\n    \"SignedImageData\": \"\",\n    \"PointSign\": {\n      \"X\": 100,\n      \"Y\": 700,\n      \"PageNumber\": 1\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/SignPdfHsm",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "SignPdfHsm"]
+						}
+					}
+				},
+				{
+					"name": "SignPdfUsb - Ký PDF bằng USB Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"EmrDocumentId\": 100,\n    \"EmrSignId\": 800,\n    \"Base64FileData\": \"JVBERi0xLjQKMSAwIG9iago8PA...\",\n    \"Base64FileDataJson\": \"eyJkYXRhIjogInRlc3QifQ==\",\n    \"Base64FileDataXml\": \"PD94bWwgdmVyc2lvbj0iMS4wIj8+...\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/SignPdfUsb",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "SignPdfUsb"]
+						}
+					}
+				},
+				{
+					"name": "SignPdfSimCa - Ký PDF bằng SIM CA",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"EmrDocumentId\": 100,\n    \"EmrSignId\": 800,\n    \"SignTime\": 1700500000,\n    \"CardCode\": \"079090001234\",\n    \"CmndNumber\": \"079090001234\",\n    \"PointSign\": {\n      \"X\": 100,\n      \"Y\": 700,\n      \"PageNumber\": 1\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/SignPdfSimCa",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "SignPdfSimCa"]
+						}
+					}
+				},
+				{
+					"name": "Reject - Từ chối ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"EmrSignId\": 800,\n    \"RejectReason\": \"Nội dung bệnh án chưa đầy đủ, cần bổ sung thông tin xét nghiệm\",\n    \"RejectTime\": 1700500000,\n    \"RoomCode\": \"P301\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Reject",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Reject"]
+						}
+					}
+				},
+				{
+					"name": "Finish - Hoàn tất ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 800\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Finish",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Finish"]
+						}
+					}
+				},
+				{
+					"name": "Cancel - Hủy chữ ký đã ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"EmrSignId\": 800,\n    \"CancelReason\": \"Phát hiện sai sót trong nội dung tài liệu, cần sửa lại\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Cancel",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Cancel"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa bản ghi ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 800\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa bản ghi ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 800\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa bản ghi ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 800\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "DeleteList - Xóa nhiều bản ghi ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [800, 801, 802]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSign/DeleteList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSign", "DeleteList"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "18. EmrSignerAuthToken",
+			"description": "Quản lý token ủy quyền ký số (HSM authorize info)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách token ủy quyền",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerAuthToken/Get?SIGNER_ID=50&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerAuthToken", "Get"],
+							"query": [
+								{ "key": "SIGNER_ID", "value": "50" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo token ủy quyền mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"SIGNER_ID\": 50,\n    \"HSM_TYPE\": \"VIETTEL_CA\",\n    \"AUTHORIZE_INFO\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.sample_token_data\",\n    \"EXPIRED_TIME\": 1703592000\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerAuthToken/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerAuthToken", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật token ủy quyền",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 900,\n    \"SIGNER_ID\": 50,\n    \"HSM_TYPE\": \"VIETTEL_CA\",\n    \"AUTHORIZE_INFO\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.renewed_token_data\",\n    \"EXPIRED_TIME\": 1706184000,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerAuthToken/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerAuthToken", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 900\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerAuthToken/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerAuthToken", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 900\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerAuthToken/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerAuthToken", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 900\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerAuthToken/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerAuthToken", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "19. EmrFlow",
+			"description": "Quản lý luồng ký số (thứ tự ký, khoa ký, mẫu ký)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách luồng ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/Get?BUSINESS_ID=10&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "Get"],
+							"query": [
+								{ "key": "BUSINESS_ID", "value": "10" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "GetView - Lấy luồng ký kèm thông tin chi tiết",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/GetView?BUSINESS_ID=10&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "GetView"],
+							"query": [
+								{ "key": "BUSINESS_ID", "value": "10" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo luồng ký mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"BUSINESS_ID\": 10,\n    \"FLOW_CODE\": \"FLOW_BS_DIEU_TRI\",\n    \"FLOW_NAME\": \"Bác sĩ điều trị ký\",\n    \"NUM_ORDER\": 1,\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateTemp - Tạo luồng ký tạm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"BUSINESS_ID\": 10,\n    \"FLOW_CODE\": \"FLOW_TEMP_001\",\n    \"FLOW_NAME\": \"Luồng ký tạm - thử nghiệm\",\n    \"NUM_ORDER\": 99,\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/CreateTemp",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "CreateTemp"]
+						}
+					}
+				},
+				{
+					"name": "CreateList - Tạo nhiều luồng ký cùng lúc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"BUSINESS_ID\": 10,\n      \"FLOW_CODE\": \"FLOW_BS_DIEU_TRI\",\n      \"FLOW_NAME\": \"Bác sĩ điều trị ký\",\n      \"NUM_ORDER\": 1,\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n    },\n    {\n      \"BUSINESS_ID\": 10,\n      \"FLOW_CODE\": \"FLOW_TRUONG_KHOA\",\n      \"FLOW_NAME\": \"Trưởng khoa ký duyệt\",\n      \"NUM_ORDER\": 2,\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n    },\n    {\n      \"BUSINESS_ID\": 10,\n      \"FLOW_CODE\": \"FLOW_BENH_NHAN\",\n      \"FLOW_NAME\": \"Bệnh nhân ký xác nhận\",\n      \"NUM_ORDER\": 3,\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/CreateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "CreateList"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 40,\n    \"BUSINESS_ID\": 10,\n    \"FLOW_CODE\": \"FLOW_BS_DIEU_TRI\",\n    \"FLOW_NAME\": \"Bác sĩ điều trị ký - cập nhật\",\n    \"NUM_ORDER\": 1,\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "Update"]
+						}
+					}
+				},
+				{
+					"name": "UpdateTemp - Cập nhật luồng ký tạm",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 99,\n    \"BUSINESS_ID\": 10,\n    \"FLOW_CODE\": \"FLOW_TEMP_001\",\n    \"FLOW_NAME\": \"Luồng ký tạm - đã sửa\",\n    \"NUM_ORDER\": 99,\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/UpdateTemp",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "UpdateTemp"]
+						}
+					}
+				},
+				{
+					"name": "UpdateList - Cập nhật nhiều luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"ID\": 40,\n      \"FLOW_NAME\": \"Bác sĩ điều trị ký (batch update)\",\n      \"NUM_ORDER\": 1\n    },\n    {\n      \"ID\": 41,\n      \"FLOW_NAME\": \"Trưởng khoa ký duyệt (batch update)\",\n      \"NUM_ORDER\": 2\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/UpdateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "UpdateList"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 40\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 40\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 40\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "DeleteList - Xóa nhiều luồng ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [40, 41, 42]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrFlow/DeleteList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrFlow", "DeleteList"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "20. EmrSignOrder",
+			"description": "Xem thứ tự ký trong luồng ký (read only)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách thứ tự ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignOrder/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignOrder", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "GetView - Lấy thứ tự ký kèm thông tin chi tiết",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignOrder/GetView?SIGN_TEMP_ID=15&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignOrder", "GetView"],
+							"query": [
+								{ "key": "SIGN_TEMP_ID", "value": "15" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "21. EmrSignTemp",
+			"description": "Quản lý mẫu ký số (template cho luồng ký)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách mẫu ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignTemp/Get?IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignTemp", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "CreateBySdo - Tạo mẫu ký kèm thứ tự ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"SIGN_TEMP_CODE\": \"TEMP_BENH_AN_NOI\",\n    \"SIGN_TEMP_NAME\": \"Mẫu ký bệnh án nội khoa\",\n    \"DOCUMENT_TYPE_ID\": 7,\n    \"EmrSignOrders\": [\n      {\n        \"NUM_ORDER\": 1,\n        \"TITLE_NAME\": \"Bác sĩ điều trị\",\n        \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n      },\n      {\n        \"NUM_ORDER\": 2,\n        \"TITLE_NAME\": \"Trưởng khoa\",\n        \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n      },\n      {\n        \"NUM_ORDER\": 3,\n        \"TITLE_NAME\": \"Bệnh nhân\",\n        \"DEPARTMENT_CODE\": null\n      }\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignTemp/CreateBySdo",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignTemp", "CreateBySdo"]
+						}
+					}
+				},
+				{
+					"name": "UpdateBySdo - Cập nhật mẫu ký kèm thứ tự ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 15,\n    \"SIGN_TEMP_CODE\": \"TEMP_BENH_AN_NOI\",\n    \"SIGN_TEMP_NAME\": \"Mẫu ký bệnh án nội khoa - cập nhật\",\n    \"DOCUMENT_TYPE_ID\": 7,\n    \"EmrSignOrders\": [\n      {\n        \"NUM_ORDER\": 1,\n        \"TITLE_NAME\": \"Bác sĩ điều trị chính\",\n        \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n      },\n      {\n        \"NUM_ORDER\": 2,\n        \"TITLE_NAME\": \"Phó trưởng khoa/Trưởng khoa\",\n        \"DEPARTMENT_CODE\": \"KHOA_NOI\"\n      },\n      {\n        \"NUM_ORDER\": 3,\n        \"TITLE_NAME\": \"Bệnh nhân/Người đại diện\",\n        \"DEPARTMENT_CODE\": null\n      }\n    ],\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignTemp/UpdateBySdo",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignTemp", "UpdateBySdo"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa mẫu ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 15\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignTemp/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignTemp", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa mẫu ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 15\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignTemp/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignTemp", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa mẫu ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 15\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignTemp/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignTemp", "Delete"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "22. EmrSigner",
+			"description": "Quản lý người ký số (bác sĩ, điều dưỡng, trưởng khoa...)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách người ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/Get?IS_ACTIVE=1&DEPARTMENT_CODE=KHOA_NOI&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "Get"],
+							"query": [
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "DEPARTMENT_CODE", "value": "KHOA_NOI" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo người ký mới",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"LOGINNAME\": \"bs_nguyen_minh\",\n    \"USERNAME\": \"BS Nguyễn Văn Minh\",\n    \"TITLE_NAME\": \"Bác sĩ điều trị\",\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateList - Tạo nhiều người ký cùng lúc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"LOGINNAME\": \"bs_nguyen_minh\",\n      \"USERNAME\": \"BS Nguyễn Văn Minh\",\n      \"TITLE_NAME\": \"Bác sĩ điều trị\",\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n      \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\"\n    },\n    {\n      \"LOGINNAME\": \"bs_tran_hoang\",\n      \"USERNAME\": \"TS Trần Hoàng\",\n      \"TITLE_NAME\": \"Trưởng khoa\",\n      \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n      \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\"\n    },\n    {\n      \"LOGINNAME\": \"pgs_le_hoa\",\n      \"USERNAME\": \"PGS Lê Thị Hoa\",\n      \"TITLE_NAME\": \"Phó Giám đốc\",\n      \"DEPARTMENT_CODE\": \"BAN_GIAM_DOC\",\n      \"DEPARTMENT_NAME\": \"Ban Giám Đốc\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/CreateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "CreateList"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50,\n    \"LOGINNAME\": \"bs_nguyen_minh\",\n    \"USERNAME\": \"BS Nguyễn Văn Minh\",\n    \"TITLE_NAME\": \"Bác sĩ CKI - Điều trị chính\",\n    \"DEPARTMENT_CODE\": \"KHOA_NOI\",\n    \"DEPARTMENT_NAME\": \"Khoa Nội Tổng Hợp\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "AutoUpdateSignImage - Tự động cập nhật ảnh chữ ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 50,\n    \"LOGINNAME\": \"bs_nguyen_minh\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSigner/AutoUpdateSignImage",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSigner", "AutoUpdateSignImage"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "23. EmrSignerFlow",
+			"description": "Quản lý gán người ký vào luồng ký (ai ký ở bước nào)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách gán người ký - luồng ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/Get?FLOW_ID=40&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "Get"],
+							"query": [
+								{ "key": "FLOW_ID", "value": "40" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "GetView - Lấy danh sách gán kèm thông tin chi tiết",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/GetView?SIGNER_ID=50&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "GetView"],
+							"query": [
+								{ "key": "SIGNER_ID", "value": "50" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Gán người ký vào luồng",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"SIGNER_ID\": 50,\n    \"FLOW_ID\": 40\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "Create"]
+						}
+					}
+				},
+				{
+					"name": "CreateList - Gán nhiều người ký vào luồng cùng lúc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"SIGNER_ID\": 50,\n      \"FLOW_ID\": 40\n    },\n    {\n      \"SIGNER_ID\": 51,\n      \"FLOW_ID\": 40\n    },\n    {\n      \"SIGNER_ID\": 52,\n      \"FLOW_ID\": 41\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/CreateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "CreateList"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật gán người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 60,\n    \"SIGNER_ID\": 50,\n    \"FLOW_ID\": 41,\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "Update"]
+						}
+					}
+				},
+				{
+					"name": "UpdateList - Cập nhật nhiều gán người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [\n    {\n      \"ID\": 60,\n      \"SIGNER_ID\": 50,\n      \"FLOW_ID\": 41\n    },\n    {\n      \"ID\": 61,\n      \"SIGNER_ID\": 51,\n      \"FLOW_ID\": 42\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/UpdateList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "UpdateList"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa gán người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 60\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa gán người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 60\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa gán người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 60\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "DeleteList - Xóa nhiều gán người ký",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": [60, 61, 62]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignerFlow/DeleteList",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignerFlow", "DeleteList"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "24. EmrSignFlowUser",
+			"description": "Xem danh sách người dùng trong luồng ký (read only)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách user trong luồng ký",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrSignFlowUser/Get?FLOW_ID=40&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrSignFlowUser", "Get"],
+							"query": [
+								{ "key": "FLOW_ID", "value": "40" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "25. EmrPatientCertificate",
+			"description": "Quản lý chứng thư số bệnh nhân (CCCD, xác thực ký điện tử)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách chứng thư số bệnh nhân",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Get?PATIENT_CODE=BN_001&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Get"],
+							"query": [
+								{ "key": "PATIENT_CODE", "value": "BN_001" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create - Tạo chứng thư số bệnh nhân",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"CCCD_NUMBER\": \"079090001234\",\n    \"PATIENT_CODE\": \"BN_001\",\n    \"PATIENT_NAME\": \"Nguyễn Văn An\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Create"]
+						}
+					}
+				},
+				{
+					"name": "Update - Cập nhật chứng thư số bệnh nhân",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 70,\n    \"CCCD_NUMBER\": \"079090001234\",\n    \"PATIENT_CODE\": \"BN_001\",\n    \"PATIENT_NAME\": \"Nguyễn Văn An\",\n    \"IS_ACTIVE\": 1\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Update",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Update"]
+						}
+					}
+				},
+				{
+					"name": "Lock - Khóa chứng thư số",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 70\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Lock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Lock"]
+						}
+					}
+				},
+				{
+					"name": "Unlock - Mở khóa chứng thư số",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"ID\": 70\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Unlock",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Unlock"]
+						}
+					}
+				},
+				{
+					"name": "Delete - Xóa chứng thư số",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": 70\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Delete",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Delete"]
+						}
+					}
+				},
+				{
+					"name": "Check - Kiểm tra chứng thư số bệnh nhân",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"CCCD_NUMBER\": \"079090001234\",\n    \"PATIENT_CODE\": \"BN_001\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Check",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Check"]
+						}
+					}
+				},
+				{
+					"name": "Register - Đăng ký chứng thư số cho bệnh nhân",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ApiData\": {\n    \"CCCD_NUMBER\": \"079092005678\",\n    \"PATIENT_CODE\": \"BN_002\",\n    \"PATIENT_NAME\": \"Trần Thị Bình\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientCertificate/Register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientCertificate", "Register"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "26. EmrPatientSignAuth",
+			"description": "Xem thông tin xác thực ký bệnh nhân (read only)",
+			"item": [
+				{
+					"name": "Get - Lấy danh sách xác thực ký bệnh nhân",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/EmrPatientSignAuth/Get?PATIENT_CODE=BN_001&IS_ACTIVE=1&Start=0&Limit=50",
+							"host": ["{{base_url}}"],
+							"path": ["api", "EmrPatientSignAuth", "Get"],
+							"query": [
+								{ "key": "PATIENT_CODE", "value": "BN_001" },
+								{ "key": "IS_ACTIVE", "value": "1" },
+								{ "key": "Start", "value": "0" },
+								{ "key": "Limit", "value": "50" }
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

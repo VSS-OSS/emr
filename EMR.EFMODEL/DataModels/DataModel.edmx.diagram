@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ff651c4a226f4ab3816a752e219491a8" Name="Diagram1">
+        <EntityTypeShape EntityType="DataModels.EMR_ATTACHMENT" Width="1.5" PointX="7.5" PointY="36.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_BUSINESS" Width="1.5" PointX="1.5" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_CONFIG" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DEVICE" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT" Width="1.5" PointX="5.25" PointY="36.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT_CONTENT" Width="1.5" PointX="7.5" PointY="41.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT_GROUP" Width="1.5" PointX="3" PointY="51.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT_PAIR_RULE" Width="1.5" PointX="5.25" PointY="67" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT_PENDING_SIGNER" Width="1.5" PointX="7.5" PointY="46.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT_SCANED" Width="1.5" PointX="5.25" PointY="55.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_DOCUMENT_TYPE" Width="1.5" PointX="3" PointY="61.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_EXAM_CATEGORY" Width="1.5" PointX="3" PointY="57.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_FLOW" Width="1.5" PointX="3.75" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_MEDIA_DOC_TYPE" Width="1.5" PointX="0.75" PointY="52" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_OFFLINE_SIGN" Width="1.5" PointX="10.5" PointY="41.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_PATIENT_CERTIFICATE" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_PATIENT_SIGN_AUTH" Width="1.5" PointX="6.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_RECORD" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_RECORD_DATA" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_RECORD_TYPE" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_RELATION" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGN" Width="1.5" PointX="9.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGN_FLOW_USER" Width="1.5" PointX="12" PointY="54.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGN_ORDER" Width="1.5" PointX="3" PointY="28.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGN_TEMP" Width="1.5" PointX="0.75" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGNER" Width="1.5" PointX="0.75" PointY="29.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGNER_AUTH_TOKEN" Width="1.5" PointX="8.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_SIGNER_FLOW" Width="1.5" PointX="6" PointY="31" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_TREATMENT" Width="1.5" PointX="3" PointY="34.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_VERSION" Width="1.5" PointX="7.5" PointY="70.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.EMR_VIEWER" Width="1.5" PointX="5.25" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_DOCUMENT" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_FLOW" Width="1.5" PointX="6.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_SIGN" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_SIGN_ORDER" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_SIGNER_FLOW" Width="1.5" PointX="12.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_TREATMENT" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DataModels.V_EMR_VIEWER" Width="1.5" PointX="14.75" PointY="15.75" IsExpanded="true" />
+        <AssociationConnector Association="DataModels.EMR_ATTACHMENT_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_FLOW_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOC_PENDING_SIGNER_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_CONTENT_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_FK2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_FK3" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_FK4" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_FK5" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_OFFLINE_SIGN_FK2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGN_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_VERSION_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_GROUP_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_GROUP_FK2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_PAIR_RULE_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_DOCUMENT_SCANED_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGN_FK4" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGNER_FLOW_FK2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_OFFLINE_SIGN_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_RECORD_DATA_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_RECORD_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGN_FK2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGN_FLOW_USER_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGN_ORDER_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGN_ORDER_FK2" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_SIGNER_FLOW_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_TREATMENT_FK1" ManuallyRouted="false" />
+        <AssociationConnector Association="DataModels.EMR_VIEWER_FK1" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
