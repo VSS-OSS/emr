@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common__DuLieuKhongChinhXac" xml:space="preserve">
+    <value>EMR006</value>
+  </data>
+  <data name="Common__FactoryKhoiTaoDoiTuongThatBai" xml:space="preserve">
+    <value>EMR004</value>
+  </data>
+  <data name="Common__IdDuLieuKhongChinhXac" xml:space="preserve">
+    <value>EMR005</value>
+  </data>
+  <data name="Common__KXDDDuLieuCanXuLy" xml:space="preserve">
+    <value>EMR001. Dữ liệu đầu vào không hợp lệ</value>
+  </data>
+  <data name="Common__LoiCauHinhHeThong" xml:space="preserve">
+    <value>EMR003</value>
+  </data>
+  <data name="Common__NghiepVuDaDuocXuLy" xml:space="preserve">
+    <value>EMR007</value>
+  </data>
+  <data name="Common__ThieuThongTinBatBuoc" xml:space="preserve">
+    <value>EMR002</value>
+  </data>
+  <data name="EmrDocumentType__SuaThatBai" xml:space="preserve">
+    <value>EMR011</value>
+  </data>
+  <data name="EmrDocumentType__TaoThatBai" xml:space="preserve">
+    <value>EMR010</value>
+  </data>
+  <data name="EmrDocument__SuaThatBai" xml:space="preserve">
+    <value>EMR009</value>
+  </data>
+  <data name="EmrDocument__TaoThatBai" xml:space="preserve">
+    <value>EMR008</value>
+  </data>
+  <data name="EmrSigner__SuaThatBai" xml:space="preserve">
+    <value>EMR017</value>
+  </data>
+  <data name="EmrSigner__TaoThatBai" xml:space="preserve">
+    <value>EMR016</value>
+  </data>
+  <data name="EmrSign__SuaThatBai" xml:space="preserve">
+    <value>EMR013</value>
+  </data>
+  <data name="EmrSign__TaoThatBai" xml:space="preserve">
+    <value>EMR012</value>
+  </data>
+  <data name="EmrTreatment__SuaThatBai" xml:space="preserve">
+    <value>EMR019</value>
+  </data>
+  <data name="EmrTreatment__TaoThatBai" xml:space="preserve">
+    <value>EMR018</value>
+  </data>
+  <data name="EmrVersion__SuaThatBai" xml:space="preserve">
+    <value>EMR015</value>
+  </data>
+  <data name="EmrVersion__TaoThatBai" xml:space="preserve">
+    <value>EMR014</value>
+  </data>
+  <data name="EmrViewer__SuaThatBai" xml:space="preserve">
+    <value>EMR021</value>
+  </data>
+  <data name="EmrViewer__TaoThatBai" xml:space="preserve">
+    <value>EMR020</value>
+  </data>
+  <data name="Common__DuLieuDauVaoKhongHopLe" xml:space="preserve">
+    <value>EMR022</value>
+  </data>
+  <data name="EmrBusiness__SuaThatBai" xml:space="preserve">
+    <value>EMR024</value>
+  </data>
+  <data name="EmrBusiness__TaoThatBai" xml:space="preserve">
+    <value>EMR023</value>
+  </data>
+  <data name="EmrFlow__SuaThatBai" xml:space="preserve">
+    <value>EMR026</value>
+  </data>
+  <data name="EmrFlow__TaoThatBai" xml:space="preserve">
+    <value>EMR025</value>
+  </data>
+  <data name="EmrRecordData__SuaThatBai" xml:space="preserve">
+    <value>EMR032</value>
+  </data>
+  <data name="EmrRecordData__TaoThatBai" xml:space="preserve">
+    <value>EMR031</value>
+  </data>
+  <data name="EmrRecordType__SuaThatBai" xml:space="preserve">
+    <value>EMR034</value>
+  </data>
+  <data name="EmrRecordType__TaoThatBai" xml:space="preserve">
+    <value>EMR033</value>
+  </data>
+  <data name="EmrRecord__SuaThatBai" xml:space="preserve">
+    <value>EMR030</value>
+  </data>
+  <data name="EmrRecord__TaoThatBai" xml:space="preserve">
+    <value>EMR029</value>
+  </data>
+  <data name="EmrSignerFlow__SuaThatBai" xml:space="preserve">
+    <value>EMR028</value>
+  </data>
+  <data name="EmrSignerFlow__TaoThatBai" xml:space="preserve">
+    <value>EMR027</value>
+  </data>
+  <data name="EmrRelation__SuaThatBai" xml:space="preserve">
+    <value>EMR036</value>
+  </data>
+  <data name="EmrRelation__TaoThatBai" xml:space="preserve">
+    <value>EMR035</value>
+  </data>
+  <data name="EmrConfig__SuaThatBai" xml:space="preserve">
+    <value>EMR038</value>
+  </data>
+  <data name="EmrConfig__TaoThatBai" xml:space="preserve">
+    <value>EMR037</value>
+  </data>
+  <data name="EmrOfflineSign__SuaThatBai" xml:space="preserve">
+    <value>EMR040</value>
+  </data>
+  <data name="EmrOfflineSign__TaoThatBai" xml:space="preserve">
+    <value>EMR039</value>
+  </data>
+  <data name="EmrDevice__SuaThatBai" xml:space="preserve">
+    <value>EMR042</value>
+  </data>
+  <data name="EmrDevice__TaoThatBai" xml:space="preserve">
+    <value>EMR041</value>
+  </data>
+  <data name="EmrDocumentGroup__SuaThatBai" xml:space="preserve">
+    <value>EMR044</value>
+  </data>
+  <data name="EmrDocumentGroup__TaoThatBai" xml:space="preserve">
+    <value>EMR043</value>
+  </data>
+  <data name="EmrAttachment__SuaThatBai" xml:space="preserve">
+    <value>EMR046</value>
+  </data>
+  <data name="EmrAttachment__TaoThatBai" xml:space="preserve">
+    <value>EMR045</value>
+  </data>
+  <data name="EmrDocumentContent__TaoThatBai" xml:space="preserve">
+    <value>EMR047</value>
+  </data>
+  <data name="EmrDocumentContent__SuaThatBai" xml:space="preserve">
+    <value>EMR048</value>
+  </data>
+  <data name="EmrSignOrder__SuaThatBai" xml:space="preserve">
+    <value>EMR050</value>
+  </data>
+  <data name="EmrSignOrder__TaoThatBai" xml:space="preserve">
+    <value>EMR049</value>
+  </data>
+  <data name="EmrSignTemp__SuaThatBai" xml:space="preserve">
+    <value>EMR052</value>
+  </data>
+  <data name="EmrSignTemp__TaoThatBai" xml:space="preserve">
+    <value>EMR051</value>
+  </data>
+  <data name="EmrSign__LoiXacThucThongTinMaChuKy" xml:space="preserve">
+    <value>EMR053</value>
+  </data>
+  <data name="EmrPatientCertificate__SuaThatBai" xml:space="preserve">
+    <value>EMR055</value>
+  </data>
+  <data name="EmrPatientCertificate__TaoThatBai" xml:space="preserve">
+    <value>EMR054</value>
+  </data>
+  <data name="EmrMediaDocType__SuaThatBai" xml:space="preserve">
+    <value>EMR057</value>
+  </data>
+  <data name="EmrMediaDocType__TaoThatBai" xml:space="preserve">
+    <value>EMR056</value>
+  </data>
+  <data name="EmrDocumentScaned_CapNhatThatBai" xml:space="preserve">
+    <value>EMR055</value>
+  </data>
+  <data name="EmrDocumentScaned_ThemMoiThatBai" xml:space="preserve">
+    <value>EMR054</value>
+  </data>
+</root>

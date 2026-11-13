@@ -1,0 +1,460 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common__DuLieuDangBiKhoa" xml:space="preserve">
+    <value>Dữ liệu đang bị khóa</value>
+  </data>
+  <data name="Common__DuLieuDangMoKhoa" xml:space="preserve">
+    <value>Dữ liệu đang mở khóa</value>
+  </data>
+  <data name="Common__LoiCauHinhHeThong" xml:space="preserve">
+    <value>Bộ phận vận hành chưa khai báo cấu hình hệ thống</value>
+  </data>
+  <data name="Common__MaDaTonTaiTrenHeThong" xml:space="preserve">
+    <value>Dữ liệu có mã đã tồn tại trên hệ thống</value>
+  </data>
+  <data name="Common__ThieuThongTinBatBuoc" xml:space="preserve">
+    <value>Dữ liệu thiếu trường thông tin bắt buộc</value>
+  </data>
+  <data name="EmrSign__ChuaDenLuotKy" xml:space="preserve">
+    <value>Chưa đến lượt</value>
+  </data>
+  <data name="EmrSign__ChuKySoKhongChinhXac" xml:space="preserve">
+    <value>Chữ ký số không chính xác</value>
+  </data>
+  <data name="EmrSign__KhongLayDuocChuKySo" xml:space="preserve">
+    <value>Không lấy được chữ ký số</value>
+  </data>
+  <data name="EmrSign__KySoThatBai" xml:space="preserve">
+    <value>Ký số thất bại. {0}</value>
+  </data>
+  <data name="EmrSign__MotTaiKhoanDuocThietLapKyHaiLan" xml:space="preserve">
+    <value>Một tài khoản được thiết lập ký hai lần</value>
+  </data>
+  <data name="EmrSign__TonTaiSoThuTuKyTrungNhau" xml:space="preserve">
+    <value>Tồn tại số thứ tự ký trùng nhau</value>
+  </data>
+  <data name="EmrSign__NguoiKyDaKyVanBan" xml:space="preserve">
+    <value>Người ký đã ký văn bản này</value>
+  </data>
+  <data name="EmrSign__NguoiKyDaTuChoiKyVanBan" xml:space="preserve">
+    <value>Người ký đã từ chối ký văn bản</value>
+  </data>
+  <data name="EmrDocument__VanBanDaBiTuChoiKy" xml:space="preserve">
+    <value>Văn bản đã bị từ chối ký</value>
+  </data>
+  <data name="EmrSign__TonTaiDuLieu" xml:space="preserve">
+    <value>Tồn tại dữ liệu thiết lập ký</value>
+  </data>
+  <data name="EmrTreatment__HoSoBenhAnDaDuocLuuTru" xml:space="preserve">
+    <value>Hồ sơ bệnh án đã được lưu trữ</value>
+  </data>
+  <data name="EmrDocument__VanBanDaCoNguoiKy" xml:space="preserve">
+    <value>Văn bản đã có người ký</value>
+  </data>
+  <data name="Common__DuLieuDoNguoiKhacTao" xml:space="preserve">
+    <value>Dữ liệu do người khác tạo</value>
+  </data>
+  <data name="EmrViewer__YeuCauXemDaDuocDuyet" xml:space="preserve">
+    <value>Yêu cầu xem đã được duyệt</value>
+  </data>
+  <data name="EmrViewer__YeuCauXemDaBiTuChoiDuyet" xml:space="preserve">
+    <value>Yêu cầu xem đã bị từ chối duyệt</value>
+  </data>
+  <data name="EmrSign__BenhNhanKhongCoThe" xml:space="preserve">
+    <value>Bệnh nhân không có thẻ</value>
+  </data>
+  <data name="EmrSign__BenhNhanKhongSoCMND" xml:space="preserve">
+    <value>Bệnh nhân không có số CMND</value>
+  </data>
+  <data name="EmrSign__SoTheCuaBenhNhanKhongChinhXac" xml:space="preserve">
+    <value>Số thẻ của bệnh nhân không chính xác</value>
+  </data>
+  <data name="EmrSign__LuotKyDaKetThuc" xml:space="preserve">
+    <value>Lượt ký đã kết thúc</value>
+  </data>
+  <data name="EmrSign__NguoiKyChuaThucHienKy" xml:space="preserve">
+    <value>Người ký chưa thực hiện ký</value>
+  </data>
+  <data name="EmrSign__NguoiKyVaTaiKhoanKyKhacNhau" xml:space="preserve">
+    <value>Người ký và tài khoản ký không khớp</value>
+  </data>
+  <data name="EmrSigner__KhongCoThongTinCKSHoacCMNND" xml:space="preserve">
+    <value>Người ký không có thông tin chữ ký số hoặc chứng minh nhân dân</value>
+  </data>
+  <data name="EmrBusiness_NghiepVuKyChuaDuocThietLapThuTuKy" xml:space="preserve">
+    <value>Nghiệp vụ ký chưa được thiết lập thứ tự ký</value>
+  </data>
+  <data name="EmrSign__NguoiDungKhongCoQuyenKy" xml:space="preserve">
+    <value>Người dùng không có quyền ký văn bản</value>
+  </data>
+  <data name="Common__TaiKhoanDaTonTai" xml:space="preserve">
+    <value>Tài khoản đã tồn tại</value>
+  </data>
+  <data name="EmrSignerFlow__TonTaiDuLieu" xml:space="preserve">
+    <value>Tồn tại dữ liệu thiết lập ký nghiệp vụ</value>
+  </data>
+  <data name="EmrFlow__TonTaiThuTuKy" xml:space="preserve">
+    <value>Tồn tại thứ tự ký có cùng số thư tự</value>
+  </data>
+  <data name="EmrSign__KhongCoSoTheHoacSoCmnd" xml:space="preserve">
+    <value>Không có số thẻ hoặc số CMND</value>
+  </data>
+  <data name="SendEmail__FromName" xml:space="preserve">
+    <value>EMR</value>
+  </data>
+  <data name="SendEmail__Subject" xml:space="preserve">
+    <value>Bệnh án điện tử - Văn bản trình ký</value>
+  </data>
+  <data name="SendEmail__TrinhKyVanBan" xml:space="preserve">
+    <value>{0}{1} đã trình ký văn bản {2} ({3} - {4}){5}</value>
+  </data>
+  <data name="EmrSign__MotBuocKyDuocThietLapKyHaiLan" xml:space="preserve">
+    <value>Một bước ký được thiết lập hai lần</value>
+  </data>
+  <data name="EmrSign__VanBanDaBiTuChoiKy" xml:space="preserve">
+    <value>Văn bản đã bị {0} từ chối ký</value>
+  </data>
+  <data name="SendEmail__LinkKy" xml:space="preserve">
+    <value>Click vào địa chỉ sau để ký văn bản</value>
+  </data>
+  <data name="EmrDocument_NoiDungThongBaoVanBanChoKy" xml:space="preserve">
+    <value>{0}{1} đã trình ký văn bản {2} ({3} - {4}).
+Bệnh nhân: {5}. 
+Mã điều trị: {6}</value>
+  </data>
+  <data name="EmrDocument_TieuDeThongBaoVanBanChoKy" xml:space="preserve">
+    <value>Văn bản chờ ký - {0}</value>
+  </data>
+  <data name="EmrDocument__LuuFileThatBai" xml:space="preserve">
+    <value>Lưu file thất bại</value>
+  </data>
+  <data name="EmrSign__KhongKetNoiDuocServerKyTuDongThucHienKyOffline" xml:space="preserve">
+    <value>Không kết nối được server ký HSM, lượt ký của bạn sẽ được nghi nhân và thực hiện ký lại sau khi có kết nối.</value>
+  </data>
+  <data name="EmrSign__NguoiKyDangChoKyNgoaiTuyenKhongChoPhepThucHienKyBenhNhan" xml:space="preserve">
+    <value>Người ký {0}({1}) chưa hoàn thành ký. Không cho phép thực hiện ký bệnh nhân.</value>
+  </data>
+  <data name="EmrSign__NguoiKyDangChoKyNgoaiTuyenKhongChoPhepThucHienKy" xml:space="preserve">
+    <value>Người ký {0}({1}) chưa hoàn thành ký. Không cho phép thực hiện ký.</value>
+  </data>
+  <data name="EmrSign__NguoiKyThatBaiKhongChoPhepThucHienKy" xml:space="preserve">
+    <value>Người ký {0}({1}) thực hiện ký thất bại. Không cho phép thực hiện ký.</value>
+  </data>
+  <data name="EmrDocument__TonTaiNguoiKyThatBai" xml:space="preserve">
+    <value>Tồn tại người ký thực hiện ký lại thất bại: {0}</value>
+  </data>
+  <data name="EmrDocument__TonTaiNguoiKyDangChoKyLai" xml:space="preserve">
+    <value>Tồn tại người ký đang chờ ký lại: {0}</value>
+  </data>
+  <data name="EmrDocument__VanBanDaBiXoa" xml:space="preserve">
+    <value>Văn bản đã bị xóa</value>
+  </data>
+  <data name="Common__KetNoiServerKyHSMThatBaiVuiLongLienHQuanTri" xml:space="preserve">
+    <value>Kết nối máy chủ HSM thất bại. Vui lòng liên hệ với quản trị hệ thống.</value>
+  </data>
+  <data name="Common__BodyVanBanKyDuyet" xml:space="preserve">
+    <value>Văn bản KÝ DUYỆT
+{0} đã ký duyệt văn bản "{1}"</value>
+  </data>
+  <data name="Common__BodyVanBanTrinhKy" xml:space="preserve">
+    <value>Văn bản TRÌNH KÝ
+{0} đã trình ký văn bản "{1}"</value>
+  </data>
+  <data name="Common__BodyVanBanTuChoiKy" xml:space="preserve">
+    <value>Văn bản TỪ CHỐI KÝ
+{0} đã từ chối ký văn bản "{1}"</value>
+  </data>
+  <data name="Common__TitleBenhAnDienTu" xml:space="preserve">
+    <value>Bệnh án điện tử</value>
+  </data>
+  <data name="SendEmail__Subject_RejectDocument" xml:space="preserve">
+    <value>VĂN BẢN BỊ TỪ CHỐI KÝ - {0}</value>
+  </data>
+  <data name="SendEmail__VanBanTuChoKy" xml:space="preserve">
+    <value>{0}{1} đã TỪ CHỐI KÝ văn bản {2} ({3} - {4})</value>
+  </data>
+  <data name="EmrDocument__NoiDungThongBaoVanBanBiTuChoiKy" xml:space="preserve">
+    <value>{0}{1} đã TỪ CHỐI KÝ văn bản {2} ({3} - {4}).
+Bệnh nhân: {5}. 
+Mã điều trị: {6}</value>
+  </data>
+  <data name="EmrDocument__TieuDeThongBaoVanBanBiTuChoiKy" xml:space="preserve">
+    <value>VĂN BẢN BỊ TỪ CHỐI KÝ - {0}</value>
+  </data>
+  <data name="EmrDocument__TonTaiDuLieu" xml:space="preserve">
+    <value>Tồn tại dữ liệu thiết lập văn bản</value>
+  </data>
+  <data name="ViettelCa_KhongCoCauHinhAppId" xml:space="preserve">
+    <value>Không có thông tin mã ứng dụng do Viettel cấp</value>
+  </data>
+  <data name="ViettelCa_KhongCoCauHinhDiaChiService" xml:space="preserve">
+    <value>Không có cấu hình địa chỉ server Viettel</value>
+  </data>
+  <data name="ViettelCa_KhongCoCauHinhKey" xml:space="preserve">
+    <value>Không có thông tin key mã hóa </value>
+  </data>
+  <data name="EmrSigner__KhongCoThongTinSoDt" xml:space="preserve">
+    <value>Không có thông tin số điện thoại</value>
+  </data>
+  <data name="EmrDocument__VanBanBiHuy" xml:space="preserve">
+    <value>Văn bản bị hủy</value>
+  </data>
+  <data name="EmrSignTemp__MaMauDaTonTai" xml:space="preserve">
+    <value>Mã {0} đã được tạo bởi tài khoản {1}</value>
+  </data>
+  <data name="EmrDocument__VanBanChuaIn" xml:space="preserve">
+    <value>Văn bản chưa in</value>
+  </data>
+  <data name="EmrDocument__VanBanDaIn" xml:space="preserve">
+    <value>Văn bản đã in</value>
+  </data>
+  <data name="EmrDocument__VanBanDoNguoiKhacTao" xml:space="preserve">
+    <value>Văn bản ký do người khác tạo</value>
+  </data>
+  <data name="EmrSign__KhongCoThoiGianKy" xml:space="preserve">
+    <value>Người ký có trạng thái đã ký nhưng không có thời gian ký</value>
+  </data>
+  <data name="EmrSign__ThuTuKyKhongHopLe" xml:space="preserve">
+    <value>Thứ tự ký không hợp lệ</value>
+  </data>
+  <data name="EmrSign__KhongPhaiBenhNhanKyCanCoThongTinQuanHe" xml:space="preserve">
+    <value>Thiếu thông tin quan hệ với người bệnh.</value>
+  </data>
+  <data name="EmrDocument_KhongCoThongTinNguoiKy" xml:space="preserve">
+    <value>Không xác định được thông tin người ký.</value>
+  </data>
+  <data name="EmrDocument_LoaiFileVanBanKhongDung" xml:space="preserve">
+    <value>Loại file văn bản không đúng</value>
+  </data>
+  <data name="EmrTreatment__HoSoBenhAnDaDuocKyDuyet" xml:space="preserve">
+    <value>Hồ sơ {0} đã được ký duyệt, không cho phép chỉnh sửa</value>
+  </data>
+  <data name="EmrTreatment__HoSoBenhAnChuaDuocKyDuyet" xml:space="preserve">
+    <value>Hồ sơ {0} chưa được ký duyệt.</value>
+  </data>
+  <data name="EmrSigner_KhongCoThongTinTaiKhoanKyHoacChuKySo" xml:space="preserve">
+    <value>Tài khoản {0} chưa được thiết lập tài khoản ký hoặc chưa có thông tin chữ ký số</value>
+  </data>
+  <data name="EmrTreatment_ChuaThietLapViTriKy" xml:space="preserve">
+    <value>Bạn chưa được thiết lập vị trí ký (vui lòng kiểm tra cấu hình hệ thống EMR.EMR_TREATMENT.APPROVAL_SIGN.LOCATION)</value>
+  </data>
+  <data name="EmrTreatment_KhongTonTaiVanBanCanKyDuyet" xml:space="preserve">
+    <value>Hồ sơ {0} không tồn tại văn bản nào cần ký duyệt</value>
+  </data>
+  <data name="EmrSigner__KhongCoThongTinDinhDanhNguoiKyHoacMatMaKhoa" xml:space="preserve">
+    <value>Không có thông tin định danh người ký(Serial chứng thư) hoặc mã chữ ký(Mã người ký)</value>
+  </data>
+  <data name="EmrSign__ThongTinMaChuKyKhongChinhXac" xml:space="preserve">
+    <value>Thông tin mã chữ ký không chinh xác</value>
+  </data>
+  <data name="EmrSigner__MaNguoiKyKhongDungDinhDang" xml:space="preserve">
+    <value>Mã người ký không đúng định dạng</value>
+  </data>
+  <data name="Common__ChuaNhapMaKichHoatHoacMaHetHan" xml:space="preserve">
+    <value>Chưa nhập mã kích hoạt hoặc mã kích hoạt đã hết hạn</value>
+  </data>
+  <data name="EmrSigner__KhongCoThongTinPasswordHoacOTP" xml:space="preserve">
+    <value>Người ký không có thông tin mật khẩu hoặc mã sinh OTP</value>
+  </data>
+  <data name="Common__TinhNangYeuCauMaKichHoat" xml:space="preserve">
+    <value>Tính năng ký số/ký điện tử yêu cầu mã kích hoạt. Nếu có nhu cầu sử dụng tính năng này, vui lòng nhập mã kích hoạt và đảm bảo mã chưa hết hạn.</value>
+  </data>
+  <data name="EmrSign__BenhNhanHuyKyCanNhapLyDo" xml:space="preserve">
+    <value>Bệnh nhân hủy ký cần nhập lý do</value>
+  </data>
+  <data name="EmrSign__BanKhongDuocHuyKyCuaTaiKhoanKhac" xml:space="preserve">
+    <value>Bạn không được hủy ký của tài khoản khác</value>
+  </data>
+  <data name="EmrSign__CanBenhNhan_HuyKyTruoc" xml:space="preserve">
+    <value>Cần bệnh nhân {0} thực hiện hủy ký trước.</value>
+  </data>
+  <data name="EmrSign__CanTaiKhoan_HuyKyTruoc" xml:space="preserve">
+    <value>Cần tài khoản {0} thực hiện hủy ký trước.</value>
+  </data>
+  <data name="EmrSign__CanTaiKhoan_HuyKyTruocKhiHuyVanBan" xml:space="preserve">
+    <value>Cần tài khoản {0} hủy ký trước khi hủy văn bản</value>
+  </data>
+  <data name="Common__DuLieuKhongHopLe" xml:space="preserve">
+    <value>Dữ liệu không hợp lệ</value>
+  </data>
+  <data name="EmrSigner__HeThongHsmHienTaiChuaHoTroLayAnhChuKy" xml:space="preserve">
+    <value>Hệ thống HSM hiện tại chưa hỗ trợ lấy ảnh chữ ký</value>
+  </data>
+  <data name="EmrSign_VanBanDaCoNguoiKyTiepTheoVaBenhNhanDaKy" xml:space="preserve">
+    <value>Văn bản (đã có người ký tiếp theo và bệnh nhân đã ký ký) hoặc người ký tiếp theo không phải là bệnh nhân</value>
+  </data>
+  <data name="EmrTreatment__KhongCoFileVanBan" xml:space="preserve">
+    <value>Hồ sơ {0} có văn bản {1} không có nội dung văn bản</value>
+  </data>
+  <data name="EmrTreatment__KhongPhaiFilePdf" xml:space="preserve">
+    <value>Hồ sơ {0} có văn bản {1} không phải là văn bản PDF</value>
+  </data>
+  <data name="EmrTreatment__KhongTaiDuocVanBan" xml:space="preserve">
+    <value>Hồ sơ {0} có văn bản {1} không tải được nội dung văn bản(Tệp văn bản lưu có thể bị lỗi)</value>
+  </data>
+  <data name="BanKhongCoQuyenTruyCap" xml:space="preserve">
+    <value>Bạn không có quyền truy cập hồ sơ {0} do {1}</value>
+  </data>
+  <data name="EmrSign_BanKhongPhaiNguoiKyCuoiCung" xml:space="preserve">
+    <value>Bạn không phải người ký cuối cùng không cho phép hủy văn bản</value>
+  </data>
+  <data name="EmrSign__NguoiKyChuaThucHienKyKhongDuocHuyVb" xml:space="preserve">
+    <value>Bạn chưa thực hiện ký không cho phép hủy văn bản</value>
+  </data>
+  <data name="EmrDocument_KhongHuyDuocVanBan" xml:space="preserve">
+    <value>Không hủy được văn bản. {0}</value>
+  </data>
+  <data name="EmrSign__ThuTuKyKhongNhoHonNguoiDaKy" xml:space="preserve">
+    <value>Thứ tự ký không được nhỏ hơn thứ tự ký của người ký gần nhất</value>
+  </data>
+  <data name="EmrMediaDocType__TonTaiDuLieu" xml:space="preserve">
+    <value>Loại tài liệu đã tồn tại</value>
+  </data>
+  <data name="EmrDocument__LayThongTinHashThatbai" xml:space="preserve">
+    <value>Lấy thông tin hash thất bại</value>
+  </data>
+  <data name="EmrDocument__BenhNhanKhongDuocKyVanBanNay" xml:space="preserve">
+    <value>Bệnh nhân không được ký văn bản này</value>
+  </data>
+  <data name="Common__ThieuThongTinBatBuoc_Col" xml:space="preserve">
+    <value>Dữ liệu thiếu trường thông tin {0}</value>
+  </data>
+  <data name="EmrPatientCertificate_PhatHanhChungThuThatBai" xml:space="preserve">
+    <value>Phát hành chứng thư thất bại. {0}</value>
+  </data>
+  <data name="EmrTreatment__HoSoDaChotDuyetTrenHIS" xml:space="preserve">
+    <value>Hồ sơ bệnh án đã được chốt duyệt.</value>
+  </data>
+  <data name="Common__YeuCauBoSungNoiDungTimKiem" xml:space="preserve">
+    <value>Để tránh quá tải. Yêu cầu bổ sung nội dung tìm kiếm</value>
+  </data>
+  <data name="EmrSign__GhiChuKemChuKyQuaDai" xml:space="preserve">
+    <value>Ghi chú kèm chữ ký quá dài</value>
+  </data>
+  <data name="EmrSign__VanBanDaDuocBenhNhanKy" xml:space="preserve">
+    <value>Văn bản đã được bệnh nhân/người nhà ký. Loại văn bản không cho phép ký nhiều lần hoặc lượt ký của bệnh nhân đã kết thúc</value>
+  </data>
+  <data name="EmrSign__ThongBaoBenhNhanKy" xml:space="preserve">
+    <value>Người bệnh {0} có văn bản cần ký: {1} (mã điều trị {2}).</value>
+  </data>
+  <data name="EmrSign__ThongBaoBenhNhanKyGhiChu" xml:space="preserve">
+    <value>Ghi chú: {0}</value>
+  </data>
+</root>

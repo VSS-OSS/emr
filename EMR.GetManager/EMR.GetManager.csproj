@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D935BAFF-EC6C-4923-8B98-F6EA0F034650}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EMR.GetManager</RootNamespace>
+    <AssemblyName>EMR.GetManager</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Aspose.Cells">
+      <HintPath>..\..\..\RELEASE\Library packages\Aspose.Cells\Aspose.Cells.dll</HintPath>
+    </Reference>
+    <Reference Include="Aspose.Pdf">
+      <HintPath>..\..\..\RELEASE\Library packages\Aspose.Total for .NET July 2019\Aspose.Pdf.11.1.1\lib\net40-client\Aspose.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper">
+      <HintPath>..\packages\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EMR.EFMODEL">
+      <HintPath>..\..\..\RELEASE\EMR\EMR.EFMODEL.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Backend.MANAGER">
+      <HintPath>..\..\..\RELEASE\Inventec.Backend\Inventec.Backend.MANAGER\Inventec.Backend.MANAGER.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.DateTime, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.DateTime\Inventec.Common.DateTime.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.Logging">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.Logging\Inventec.Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.String">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.String\Inventec.Common.String.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Common.TypeConvert">
+      <HintPath>..\..\..\RELEASE\Inventec.Common\Inventec.Common.TypeConvert\Inventec.Common.TypeConvert.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Core">
+      <HintPath>..\..\..\RELEASE\Inventec.Core\Inventec.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Fss.Client">
+      <HintPath>..\..\..\RELEASE\Inventec.Fss.Client\Inventec.Fss.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Token.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Token\Inventec.Token.Core\Inventec.Token.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Inventec.Token.ResourceSystem, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\RELEASE\Inventec.Token\Inventec.Token.ResourceSystem\Inventec.Token.ResourceSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\..\..\RELEASE\Library packages\itextsharp\5.5.3.0\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentViewDTO.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\EmrDocumentPairRule\Ev\EmrDocumentPairRuleFilterQuery.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\EmrDocumentPairRule\Ev\EmrDocumentPairRuleGetBehaviorFactory.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\EmrDocumentPairRule\Ev\EmrDocumentPairRuleGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\EmrDocumentPairRule\Ev\EmrDocumentPairRuleGetBehaviorId.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\EmrDocumentPairRule\Ev\EmrDocumentPairRuleGetBehaviorListId.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\Get.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\GetEmrDocumentPairRuleBusiness.cs" />
+    <Compile Include="GetEmrDocumentPairRuleBO\TypeCollection.cs" />
+    <Compile Include="GetEmrExamCategoryBO\EmrExamCategory\Ev\EmrExamCategoryFilterQuery.cs" />
+    <Compile Include="GetEmrExamCategoryBO\EmrExamCategory\Ev\EmrExamCategoryGetBehaviorFactory.cs" />
+    <Compile Include="GetEmrExamCategoryBO\EmrExamCategory\Ev\EmrExamCategoryGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetEmrExamCategoryBO\EmrExamCategory\Ev\EmrExamCategoryGetBehaviorId.cs" />
+    <Compile Include="GetEmrExamCategoryBO\EmrExamCategory\Ev\EmrExamCategoryGetBehaviorListId.cs" />
+    <Compile Include="GetEmrExamCategoryBO\Get.cs" />
+    <Compile Include="GetEmrExamCategoryBO\GetEmrExamCategoryBusiness.cs" />
+    <Compile Include="GetEmrExamCategoryBO\TypeCollection.cs" />
+    <Compile Include="Manager\EmrDocumentPairRuleGetManager.cs" />
+    <Compile Include="Manager\EmrExamCategoryGetManager.cs" />
+    <Compile Include="SqlBO\SqlBuildResult.cs" />
+    <Compile Include="GetDocumentBO\EmrMediaDocType\Ev\EmrMediaDocTypeFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrMediaDocType\Ev\EmrMediaDocTypeGetBehaviorCode.cs" />
+    <Compile Include="GetDocumentBO\EmrMediaDocType\Ev\EmrMediaDocTypeGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrMediaDocType\Ev\EmrMediaDocTypeGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrMediaDocType\Ev\EmrMediaDocTypeGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrMediaDocType\Ev\EmrMediaDocTypeGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrSignerAuthToken\Ev\EmrSignerAuthTokenFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrSignerAuthToken\Ev\EmrSignerAuthTokenGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrSignerAuthToken\Ev\EmrSignerAuthTokenGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrSignerAuthToken\Ev\EmrSignerAuthTokenGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrSignerAuthToken\Ev\EmrSignerAuthTokenGetBehaviorListId.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\EmrDocumentScaned\Ev\EmrDocumentScanedFilterQuery.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\EmrDocumentScaned\Ev\EmrDocumentScanedGetBehaviorFactory.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\EmrDocumentScaned\Ev\EmrDocumentScanedGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\EmrDocumentScaned\Ev\EmrDocumentScanedGetBehaviorId.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\EmrDocumentScaned\Ev\EmrDocumentScanedGetBehaviorListId.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\Get.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\GetEmrDocumentScanedBusiness.cs" />
+    <Compile Include="GetEmrDocumentScanedBO\TypeCollection.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\EmrSignFlowUser\Ev\EmrSignFlowUserFilterQuery.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\EmrSignFlowUser\Ev\EmrSignFlowUserGetBehaviorFactory.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\EmrSignFlowUser\Ev\EmrSignFlowUserGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\EmrSignFlowUser\Ev\EmrSignFlowUserGetBehaviorId.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\EmrSignFlowUser\Ev\EmrSignFlowUserGetBehaviorListId.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\Get.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\GetEmrSignFlowUserBusiness.cs" />
+    <Compile Include="GetEmrSignFlowUserBO\TypeCollection.cs" />
+    <Compile Include="GetPatientBO\EmrPatientCertificate\Ev\EmrPatientCertificateFilterQuery.cs" />
+    <Compile Include="GetPatientBO\EmrPatientCertificate\Ev\EmrPatientCertificateGetBehaviorFactory.cs" />
+    <Compile Include="GetPatientBO\EmrPatientCertificate\Ev\EmrPatientCertificateGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetPatientBO\EmrPatientCertificate\Ev\EmrPatientCertificateGetBehaviorId.cs" />
+    <Compile Include="GetPatientBO\EmrPatientCertificate\Ev\EmrPatientCertificateGetBehaviorListId.cs" />
+    <Compile Include="GetPatientBO\EmrPatientSignAuth\Ev\EmrPatientSignAuthFilterQuery.cs" />
+    <Compile Include="GetPatientBO\EmrPatientSignAuth\Ev\EmrPatientSignAuthGetBehaviorFactory.cs" />
+    <Compile Include="GetPatientBO\EmrPatientSignAuth\Ev\EmrPatientSignAuthGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetPatientBO\EmrPatientSignAuth\Ev\EmrPatientSignAuthGetBehaviorId.cs" />
+    <Compile Include="GetPatientBO\EmrPatientSignAuth\Ev\EmrPatientSignAuthGetBehaviorListId.cs" />
+    <Compile Include="GetPatientBO\Get.cs" />
+    <Compile Include="GetPatientBO\GetPatientBusiness.cs" />
+    <Compile Include="GetPatientBO\TypeCollection.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\CountByHisCode\EmrDocumentGetCountByHisCodeBehaviorFilter.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\CountByHisCode\EmrDocumentGetCountByHisCodeFactory.cs" />
+    <Compile Include="GetSignTempBO\GetView.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\V\EmrSignOrderViewFilterQuery.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\V\EmrSignOrderGetViewBehaviorFactory.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\V\EmrSignOrderGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\V\EmrSignOrderGetViewBehaviorId.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\V\EmrSignOrderGetViewBehaviorListId.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\Ev\EmrSignOrderFilterQuery.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\Ev\EmrSignOrderGetBehaviorFactory.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\Ev\EmrSignOrderGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\Ev\EmrSignOrderGetBehaviorId.cs" />
+    <Compile Include="GetSignTempBO\EmrSignOrder\Ev\EmrSignOrderGetBehaviorListId.cs" />
+    <Compile Include="GetSignTempBO\EmrSignTemp\Ev\EmrSignTempGetBehaviorCode.cs" />
+    <Compile Include="GetSignTempBO\EmrSignTemp\Ev\EmrSignTempFilterQuery.cs" />
+    <Compile Include="GetSignTempBO\EmrSignTemp\Ev\EmrSignTempGetBehaviorFactory.cs" />
+    <Compile Include="GetSignTempBO\EmrSignTemp\Ev\EmrSignTempGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetSignTempBO\EmrSignTemp\Ev\EmrSignTempGetBehaviorId.cs" />
+    <Compile Include="GetSignTempBO\EmrSignTemp\Ev\EmrSignTempGetBehaviorListId.cs" />
+    <Compile Include="GetSignTempBO\Get.cs" />
+    <Compile Include="GetSignTempBO\GetSignTempBusiness.cs" />
+    <Compile Include="GetSignTempBO\TypeCollection.cs" />
+    <Compile Include="GetBusinessBO\EmrBusiness\Ev\EmrBusinessFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrBusiness\Ev\EmrBusinessGetBehaviorCode.cs" />
+    <Compile Include="GetBusinessBO\EmrBusiness\Ev\EmrBusinessGetBehaviorFactory.cs" />
+    <Compile Include="GetBusinessBO\EmrBusiness\Ev\EmrBusinessGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrBusiness\Ev\EmrBusinessGetBehaviorId.cs" />
+    <Compile Include="GetBusinessBO\EmrBusiness\Ev\EmrBusinessGetBehaviorListId.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\Ev\EmrFlowFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\Ev\EmrFlowGetBehaviorCode.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\Ev\EmrFlowGetBehaviorFactory.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\Ev\EmrFlowGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\Ev\EmrFlowGetBehaviorId.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\Ev\EmrFlowGetBehaviorListId.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\V\EmrFlowGetViewBehaviorCode.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\V\EmrFlowGetViewBehaviorFactory.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\V\EmrFlowGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\V\EmrFlowGetViewBehaviorId.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\V\EmrFlowGetViewBehaviorListId.cs" />
+    <Compile Include="GetBusinessBO\EmrFlow\V\EmrFlowViewFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\Ev\EmrSignerFlowFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\Ev\EmrSignerFlowGetBehaviorFactory.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\Ev\EmrSignerFlowGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\Ev\EmrSignerFlowGetBehaviorId.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\Ev\EmrSignerFlowGetBehaviorListId.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\V\EmrSignerFlowGetViewBehaviorFactory.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\V\EmrSignerFlowGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\V\EmrSignerFlowGetViewBehaviorId.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\V\EmrSignerFlowGetViewBehaviorListId.cs" />
+    <Compile Include="GetBusinessBO\EmrSignerFlow\V\EmrSignerFlowViewFilterQuery.cs" />
+    <Compile Include="GetBusinessBO\Get.cs" />
+    <Compile Include="GetBusinessBO\GetBusinessBusiness.cs" />
+    <Compile Include="GetBusinessBO\GetView.cs" />
+    <Compile Include="GetBusinessBO\TypeCollection.cs" />
+    <Compile Include="GetConfigBO\EmrConfig\Ev\EmrConfigFilterQuery.cs" />
+    <Compile Include="GetConfigBO\EmrConfig\Ev\EmrConfigGetBehaviorKey.cs" />
+    <Compile Include="GetConfigBO\EmrConfig\Ev\EmrConfigGetBehaviorFactory.cs" />
+    <Compile Include="GetConfigBO\EmrConfig\Ev\EmrConfigGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetConfigBO\EmrConfig\Ev\EmrConfigGetBehaviorId.cs" />
+    <Compile Include="GetConfigBO\EmrConfig\Ev\EmrConfigGetBehaviorListId.cs" />
+    <Compile Include="GetConfigBO\Get.cs" />
+    <Compile Include="GetConfigBO\GetConfigBusiness.cs" />
+    <Compile Include="GetConfigBO\TypeCollection.cs" />
+    <Compile Include="GetDeviceBO\EmrDevice\Ev\EmrDeviceFilterQuery.cs" />
+    <Compile Include="GetDeviceBO\EmrDevice\Ev\EmrDeviceGetBehaviorCode.cs" />
+    <Compile Include="GetDeviceBO\EmrDevice\Ev\EmrDeviceGetBehaviorFactory.cs" />
+    <Compile Include="GetDeviceBO\EmrDevice\Ev\EmrDeviceGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDeviceBO\EmrDevice\Ev\EmrDeviceGetBehaviorId.cs" />
+    <Compile Include="GetDeviceBO\EmrDevice\Ev\EmrDeviceGetBehaviorListId.cs" />
+    <Compile Include="GetDeviceBO\Get.cs" />
+    <Compile Include="GetDeviceBO\GetDeviceBusiness.cs" />
+    <Compile Include="GetDeviceBO\TypeCollection.cs" />
+    <Compile Include="GetDocumentBO\GetTdo.cs" />
+    <Compile Include="GetDocumentBO\EmrAttachment\Ev\EmrAttachmentFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrAttachment\Ev\EmrAttachmentGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrAttachment\Ev\EmrAttachmentGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrAttachment\Ev\EmrAttachmentGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrAttachment\Ev\EmrAttachmentGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentContent\Ev\EmrDocumentContentFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentContent\Ev\EmrDocumentContentGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentContent\Ev\EmrDocumentContentGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentContent\Ev\EmrDocumentContentGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentContent\Ev\EmrDocumentContentGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentGroup\Ev\EmrDocumentGroupFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentGroup\Ev\EmrDocumentGroupGetBehaviorCode.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentGroup\Ev\EmrDocumentGroupGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentGroup\Ev\EmrDocumentGroupGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentGroup\Ev\EmrDocumentGroupGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentGroup\Ev\EmrDocumentGroupGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Sdo\Watermark\EmrDocumentGetWatermarkFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Sdo\Watermark\EmrDocumentGetWatermark.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Tdo\Patient\EmrDocumentGetPatient.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Tdo\Patient\EmrDocumentGetPatientFactory.cs" />
+    <Compile Include="GetDocumentBO\GetSdo.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Count\EmrDocumentGetCountBehaviorFilter.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Count\EmrDocumentGetCountFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrOfflineSign\Ev\EmrOfflineSignFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrOfflineSign\Ev\EmrOfflineSignGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrOfflineSign\Ev\EmrOfflineSignGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrOfflineSign\Ev\EmrOfflineSignGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrOfflineSign\Ev\EmrOfflineSignGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Ev\EmrDocumentTypeFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Ev\EmrDocumentTypeGetBehaviorCode.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Ev\EmrDocumentTypeGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Ev\EmrDocumentTypeGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Ev\EmrDocumentTypeGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Ev\EmrDocumentTypeGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Tdo\EmrDocumentTypeGetTdo.cs" />
+    <Compile Include="GetDocumentBO\EmrDocumentType\Tdo\EmrDocumentTypeGetTdoFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentGetViewBehaviorMergeFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentMergeViewFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentViewFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentGetViewBehaviorCode.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentGetViewBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentPendingSignerCFG.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentGetViewBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\V\EmrDocumentGetViewBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Ev\EmrDocumentFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Ev\EmrDocumentGetBehaviorCode.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Ev\EmrDocumentGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Ev\EmrDocumentGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Ev\EmrDocumentGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrDocument\Ev\EmrDocumentGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrRelation\Ev\EmrRelationFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrRelation\Ev\EmrRelationGetBehaviorCode.cs" />
+    <Compile Include="GetDocumentBO\EmrRelation\Ev\EmrRelationGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrRelation\Ev\EmrRelationGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrRelation\Ev\EmrRelationGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrRelation\Ev\EmrRelationGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\Ev\EmrSignFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\Ev\EmrSignGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\Ev\EmrSignGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\Ev\EmrSignGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\Ev\EmrSignGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\V\EmrSignGetViewBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\V\EmrSignGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\V\EmrSignGetViewBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\V\EmrSignGetViewBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\EmrSign\V\EmrSignViewFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrVersion\Ev\EmrVersionFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrVersion\Ev\EmrVersionGetBehaviorFactory.cs" />
+    <Compile Include="GetDocumentBO\EmrVersion\Ev\EmrVersionGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetDocumentBO\EmrVersion\Ev\EmrVersionGetBehaviorId.cs" />
+    <Compile Include="GetDocumentBO\EmrVersion\Ev\EmrVersionGetBehaviorListId.cs" />
+    <Compile Include="GetDocumentBO\Get.cs" />
+    <Compile Include="GetDocumentBO\GetDocumentBusiness.cs" />
+    <Compile Include="GetDocumentBO\GetView.cs" />
+    <Compile Include="GetDocumentBO\TypeCollection.cs" />
+    <Compile Include="GetRecordBO\EmrRecordType\Ev\EmrRecordTypeFilterQuery.cs" />
+    <Compile Include="GetRecordBO\EmrRecordType\Ev\EmrRecordTypeGetBehaviorCode.cs" />
+    <Compile Include="GetRecordBO\EmrRecordType\Ev\EmrRecordTypeGetBehaviorFactory.cs" />
+    <Compile Include="GetRecordBO\EmrRecordType\Ev\EmrRecordTypeGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetRecordBO\EmrRecordType\Ev\EmrRecordTypeGetBehaviorId.cs" />
+    <Compile Include="GetRecordBO\EmrRecordType\Ev\EmrRecordTypeGetBehaviorListId.cs" />
+    <Compile Include="GetRecordBO\EmrRecordData\Ev\EmrRecordDataFilterQuery.cs" />
+    <Compile Include="GetRecordBO\EmrRecordData\Ev\EmrRecordDataGetBehaviorFactory.cs" />
+    <Compile Include="GetRecordBO\EmrRecordData\Ev\EmrRecordDataGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetRecordBO\EmrRecordData\Ev\EmrRecordDataGetBehaviorId.cs" />
+    <Compile Include="GetRecordBO\EmrRecordData\Ev\EmrRecordDataGetBehaviorListId.cs" />
+    <Compile Include="GetRecordBO\Get.cs" />
+    <Compile Include="GetRecordBO\GetRecordBusiness.cs" />
+    <Compile Include="GetRecordBO\TypeCollection.cs" />
+    <Compile Include="GetSignerBO\EmrSigner\Ev\EmrDocumentGetBehaviorLoginname.cs" />
+    <Compile Include="GetSignerBO\EmrSigner\Ev\EmrSignerFilterQuery.cs" />
+    <Compile Include="GetSignerBO\EmrSigner\Ev\EmrSignerGetBehaviorFactory.cs" />
+    <Compile Include="GetSignerBO\EmrSigner\Ev\EmrSignerGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetSignerBO\EmrSigner\Ev\EmrSignerGetBehaviorId.cs" />
+    <Compile Include="GetSignerBO\EmrSigner\Ev\EmrSignerGetBehaviorListId.cs" />
+    <Compile Include="GetSignerBO\Get.cs" />
+    <Compile Include="GetSignerBO\GetSignerBusiness.cs" />
+    <Compile Include="GetSignerBO\TypeCollection.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\Ev\EmrTreatmentFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\Ev\EmrTreatmentGetBehaviorCode.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\Ev\EmrTreatmentGetBehaviorFactory.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\Ev\EmrTreatmentGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\Ev\EmrTreatmentGetBehaviorId.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\Ev\EmrTreatmentGetBehaviorListId.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\V\EmrTreatmentGetViewBehaviorCode.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\V\EmrTreatmentGetViewBehaviorFactory.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\V\EmrTreatmentGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\V\EmrTreatmentGetViewBehaviorId.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\V\EmrTreatmentGetViewBehaviorListId.cs" />
+    <Compile Include="GetTreatmentBO\EmrTreatment\V\EmrTreatmentViewFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\Ev\EmrViewerFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\Ev\EmrViewerGetBehaviorFactory.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\Ev\EmrViewerGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\Ev\EmrViewerGetBehaviorId.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\Ev\EmrViewerGetBehaviorListId.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\V\EmrViewerViewFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\V\EmrViewerGetViewBehaviorFactory.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\V\EmrViewerGetViewBehaviorFilterQuery.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\V\EmrViewerGetViewBehaviorId.cs" />
+    <Compile Include="GetTreatmentBO\EmrViewer\V\EmrViewerGetViewBehaviorListId.cs" />
+    <Compile Include="GetTreatmentBO\Get.cs" />
+    <Compile Include="GetTreatmentBO\GetTreatmentBusiness.cs" />
+    <Compile Include="GetTreatmentBO\GetView.cs" />
+    <Compile Include="GetTreatmentBO\TypeCollection.cs" />
+    <Compile Include="IGet.cs" />
+    <Compile Include="Manager\EmrDocumentScanedGetManager.cs" />
+    <Compile Include="Manager\EmrMediaDocTypeGetManager.cs" />
+    <Compile Include="Manager\EmrPatientCertificateGetManager.cs" />
+    <Compile Include="Manager\EmrPatientSignAuthManager.cs" />
+    <Compile Include="Manager\EmrSignerAuthTokenGetManager.cs" />
+    <Compile Include="Manager\EmrSignFlowUserGetManager.cs" />
+    <Compile Include="Manager\EmrSignTempGetManager.cs" />
+    <Compile Include="Manager\EmrSignOrderGetManager.cs" />
+    <Compile Include="Manager\EmrAttachmentGetManager.cs" />
+    <Compile Include="Manager\EmrDocumentContentGetManager.cs" />
+    <Compile Include="Manager\EmrDocumentGroupGetManager.cs" />
+    <Compile Include="Manager\EmrDeviceGetManager.cs" />
+    <Compile Include="Manager\EmrConfigGetManager.cs" />
+    <Compile Include="Manager\EmrRecordTypeGetManager.cs" />
+    <Compile Include="Manager\EmrRecordDataGetManager.cs" />
+    <Compile Include="Manager\EmrRecordGetManager.cs" />
+    <Compile Include="Manager\EmrRelationGetManager.cs" />
+    <Compile Include="Manager\EmrSignerFlowGetManager.cs" />
+    <Compile Include="Manager\EmrFlowGetManager.cs" />
+    <Compile Include="Manager\EmrBusinessGetManager.cs" />
+    <Compile Include="Manager\EmrViewerGetManager.cs" />
+    <Compile Include="Manager\EmrTreatmentGetManager.cs" />
+    <Compile Include="Manager\EmrSignerGetManager.cs" />
+    <Compile Include="Manager\EmrVersionGetManager.cs" />
+    <Compile Include="Manager\EmrSignGetManager.cs" />
+    <Compile Include="Manager\EmrDocumentTypeGetManager.cs" />
+    <Compile Include="Manager\EmrDocumentGetManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="GetRecordBO\EmrRecord\Ev\EmrRecordFilterQuery.cs" />
+    <Compile Include="GetRecordBO\EmrRecord\Ev\EmrRecordGetBehaviorCode.cs" />
+    <Compile Include="GetRecordBO\EmrRecord\Ev\EmrRecordGetBehaviorFactory.cs" />
+    <Compile Include="GetRecordBO\EmrRecord\Ev\EmrRecordGetBehaviorFilterQuery.cs" />
+    <Compile Include="GetRecordBO\EmrRecord\Ev\EmrRecordGetBehaviorId.cs" />
+    <Compile Include="GetRecordBO\EmrRecord\Ev\EmrRecordGetBehaviorListId.cs" />
+    <Compile Include="SqlBO\EmrSignerFlowGetUtil.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="GetEmrDocumentPairRuleBO\EmrDocumentPairRule\V\" />
+    <Folder Include="GetEmrExamCategoryBO\EmrExamCategory\V\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EMR.DAO\EMR.DAO.csproj">
+      <Project>{32cad909-6581-436c-b287-fac52624f9dc}</Project>
+      <Name>EMR.DAO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.Filter\EMR.Filter.csproj">
+      <Project>{6c481dc3-9c56-46bf-b07a-3106ce700ae1}</Project>
+      <Name>EMR.Filter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryBug\EMR.LibraryBug.csproj">
+      <Project>{14eb9cfc-ee4c-4ee2-a928-d63fad342548}</Project>
+      <Name>EMR.LibraryBug</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.LibraryMessage\EMR.LibraryMessage.csproj">
+      <Project>{9d376d2d-3c3b-4f13-9b65-2e449448e6a6}</Project>
+      <Name>EMR.LibraryMessage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.SDO\EMR.SDO.csproj">
+      <Project>{cb89d54b-5080-48a5-a4cf-12a6e379ff9e}</Project>
+      <Name>EMR.SDO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.TDO\EMR.TDO.csproj">
+      <Project>{389ab599-95f5-4233-92ec-5cf04316e5d3}</Project>
+      <Name>EMR.TDO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.UTILITY\EMR.UTILITY.csproj">
+      <Project>{da6e2a8c-ca34-462e-9321-cfa5d6912bce}</Project>
+      <Name>EMR.UTILITY</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
