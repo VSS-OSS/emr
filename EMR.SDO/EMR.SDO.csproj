@@ -83,7 +83,6 @@
     <Compile Include="SignXml09BhSDO.cs" />
     <Compile Include="SignXmlBhytSDO.cs" />
     <Compile Include="TreatmentCheckViewerSDO.cs" />
-    <Compile Include="EmrStorageMigrateSDO.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EMR.Filter\EMR.Filter.csproj">
