@@ -32,6 +32,7 @@ namespace EMR.BusinessManager.TreatmentBO.EmrTreatment.ApproveSign.Approve
         private long entity;
         private bool isRun = false;
         IHSMServer hsmServer = null;
+        HSMData hsmData = null;
         EmrSignCFG.HSMIntegrateOption signType;
         private SignerAuthProcessor signerAuthProcessor;
 
@@ -345,6 +346,12 @@ namespace EMR.BusinessManager.TreatmentBO.EmrTreatment.ApproveSign.Approve
                 {
                     MemoryStream resultStream = null;
 
+                    //ký tất cả các trang -> SignHash được gọi nhiều lần cho cùng 1 văn bản, báo HSM đúng văn bản đang ký
+                    if (this.hsmData != null)
+                    {
+                        this.hsmData.CurrentDocument = new Document(document.ID, document.DOCUMENT_NAME);
+                    }
+
                     ProcessSignDocument(signStream, displayConfig, ref resultStream, certificate);
 
                     this.ProcessVersion(document, treatment, resultStream);
@@ -578,6 +585,7 @@ namespace EMR.BusinessManager.TreatmentBO.EmrTreatment.ApproveSign.Approve
                 HSMData dataProcess = new HSMData { Key = cardCodeOrSerial, Cmnd = cmnd, Id = HsmUserCode, Password = password, UserName = userName, SecretKey = secretKey, HsmUserCode = HsmUserCode, signHashData = signHashData };
                 dataProcess.UpdateAuthen = signerAuthProcessor.UpdateAuthen;
                 dataProcess.GetAuthenJson = signerAuthProcessor.GetAuthenJson;
+                this.hsmData = dataProcess;
                 hsmServer = HSMServer.HSMFactory.GetProcessor(param, dataProcess, EmrSignCFG.HSM_INTEGRATE_OPTION);
                 if (hsmServer == null)
                 {

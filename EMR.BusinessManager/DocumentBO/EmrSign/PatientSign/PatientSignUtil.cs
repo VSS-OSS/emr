@@ -67,7 +67,10 @@ namespace EMR.BusinessManager.DocumentBO.EmrSign.PatientSign
         /// Electronic patient signatures (sign board, tablet, finger print, "patient signed" text) are not embedded
         /// into the pdf file: they are drawn when viewing, from SIGN_IMAGE + COOR_X/Y_RECTANGLE of the sign row.
         /// Signing again on the same row would overwrite the previous signature, so the previous one is kept
-        /// as a closed history row (same patient, same NUM_ORDER, IS_SIGNING = null).
+        /// as a closed history row (same patient, IS_SIGNING = null).
+        /// EMR_SIGN_UK1 is unique on (DOCUMENT_ID, NUM_ORDER), so a history row takes the next NUM_ORDER of the document
+        /// (max + 1, same rule as a new patient sign row; EmrSignCheckVerifyValidData rejects NUM_ORDER &lt; 0).
+        /// The row is signed and closed (IS_SIGNING = null), so it never blocks the sign order.
         /// </summary>
         /// <param name="param">Common param</param>
         /// <param name="before">State of the sign row BEFORE the current signing</param>
@@ -82,6 +85,7 @@ namespace EMR.BusinessManager.DocumentBO.EmrSign.PatientSign
             Mapper.CreateMap<EMR_SIGN, EMR_SIGN>();
             EMR_SIGN history = Mapper.Map<EMR_SIGN>(before);
             history.ID = 0;
+            history.NUM_ORDER = GetHistoryNumOrder(before.DOCUMENT_ID);
             history.IS_SIGNING = null;
             history.UN_SIGNERS = null;
             history.FLOW_ID = null;
@@ -102,6 +106,18 @@ namespace EMR.BusinessManager.DocumentBO.EmrSign.PatientSign
             }
             LogSystem.Info("Ky nhieu lan - luu lich su chu ky benh nhan. SIGN_ID goc=" + before.ID + ", DOCUMENT_ID=" + before.DOCUMENT_ID + ", PATIENT_CODE=" + before.PATIENT_CODE);
             return create;
+        }
+
+        /// <summary>
+        /// Next NUM_ORDER of the document for a history row: max(NUM_ORDER of the document) + 1
+        /// </summary>
+        private static long GetHistoryNumOrder(long documentId)
+        {
+            EMR.GetManager.GetDocumentBO.EmrSign.Ev.EmrSignFilterQuery filter = new EMR.GetManager.GetDocumentBO.EmrSign.Ev.EmrSignFilterQuery();
+            filter.DOCUMENT_ID = documentId;
+            List<EMR_SIGN> signs = new EMR.GetManager.GetDocumentBO.GetDocumentBusiness().Get<List<EMR_SIGN>>(filter);
+            long maxNumOrder = (signs != null && signs.Count > 0) ? signs.Max(o => o.NUM_ORDER) : 0;
+            return maxNumOrder + 1;
         }
 
         /// <summary>
