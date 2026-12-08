@@ -406,6 +406,7 @@
     <Compile Include="EmrSignFlowUserBO\Update.cs" />
     <Compile Include="Manager\EmrDocumentPairRuleManager.cs" />
     <Compile Include="Manager\EmrDocumentScanedManager.cs" />
+    <Compile Include="Manager\EmrStorageMigrateManager.cs" />
     <Compile Include="Manager\EmrExamCategoryManager.cs" />
     <Compile Include="Manager\EmrMediaDocTypeManager.cs" />
     <Compile Include="Manager\EmrSignerAuthTokenManager.cs" />
@@ -472,6 +473,8 @@
     <Compile Include="Manager\EmrSignTempManager.cs" />
     <Compile Include="Manager\EmrSignOrderManager.cs" />
     <Compile Include="Processor\DeleteOldVersionProcessor.cs" />
+    <Compile Include="StorageMigrate\StorageMigrateCFG.cs" />
+    <Compile Include="StorageMigrate\StorageMigrateProcessor.cs" />
     <Compile Include="Processor\SignerAuthProcessor.cs" />
     <Compile Include="Scheduler\SwapBlobToFileProcessor.cs" />
     <Compile Include="SignerBO\AutoUpdate.cs" />
