@@ -197,9 +197,8 @@ namespace EMR.GetManager.GetDocumentBO.EmrDocument.V
         /// <param name="docTypeCol">Cột DOCUMENT_TYPE_ID, vd "D.DOCUMENT_TYPE_ID"</param>
         private string BuildStoreTimeCondition(string storeTimeCol, string docTypeCol)
         {
-            return "(" + storeTimeCol + " IS NULL OR EXISTS ("
-                 + "SELECT 1 FROM EMR_DOCUMENT_TYPE DT WHERE DT.ID = " + docTypeCol
-                 + " AND DT.IS_ALLOW_EDIT_WHEN_STORED = 1))";
+            // TK-339: dùng chung một chỗ định nghĩa với nhánh thường của ToQueryBuild và GetCount.
+            return EmrDocumentViewFilterQuery.BuildStoreTimeCondition(storeTimeCol, docTypeCol, false);
         }
 
         /// <summary>
