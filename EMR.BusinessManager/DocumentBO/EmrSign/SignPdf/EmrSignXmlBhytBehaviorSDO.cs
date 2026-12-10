@@ -21,6 +21,9 @@ namespace EMR.BusinessManager.DocumentBO.EmrSign.SignPdf
 {
     class EmrSignXmlBhytBehaviorSDO : BusinessBase, IExecute
     {
+        //Ma VinHSM tra khi chu ky HMAC cua yeu cau khong hop le (vCong 63027)
+        private const int VINHSM_STATUS_HMAC_INVALID = 2010;
+
         private SignXmlBhytSDO entity;
         private string recentSignedData;
         private IHSMServer hsmServer;
@@ -96,17 +99,38 @@ namespace EMR.BusinessManager.DocumentBO.EmrSign.SignPdf
                                             ? this.entity.ConfigData.HsmSerialNumber
                                             : this.entity.ConfigData.SecretKey;
 
-                        var rs = new Inventec.Sign.VinHsmca.SignProcessor().SignXmlBhxh(
+                        string xpathSign = string.IsNullOrWhiteSpace(tagStoreSignatureValue) ? "" : "//" + tagStoreSignatureValue;
+                        var vinHsmSigner = new Inventec.Sign.VinHsmca.SignProcessor();
+                        var rs = vinHsmSigner.SignXmlBhxh(
                             this.entity.XmlBase64,
                             this.entity.ConfigData.HsmUserCode,
                             secret,
                             Guid.NewGuid().ToString(),
                             "",
-                            string.IsNullOrWhiteSpace(tagStoreSignatureValue) ? "" : "//" + tagStoreSignatureValue);
+                            xpathSign);
+
+                        //vCong 63027: VinHSM tra 2010 "Chu ky HMAC khong hop le" khi 2 luot ky gui trung luc (da sua goc trong Inventec.Sign.VinHsmca),
+                        //van gui lai 1 lan de 1 hồ sơ trong lo xuat XML khong hong vi loi thoang qua
+                        if (rs != null && !rs.Success && rs.Status == VINHSM_STATUS_HMAC_INVALID)
+                        {
+                            LogSystem.Warn("SignXmlBhxh: VinHSM tra " + VINHSM_STATUS_HMAC_INVALID + " (HMAC khong hop le), gui lai lan 2. appid=" + this.entity.ConfigData.HsmUserCode);
+                            rs = vinHsmSigner.SignXmlBhxh(
+                                this.entity.XmlBase64,
+                                this.entity.ConfigData.HsmUserCode,
+                                secret,
+                                Guid.NewGuid().ToString(),
+                                "",
+                                xpathSign);
+                        }
 
                         if (rs == null || !rs.Success || string.IsNullOrWhiteSpace(rs.ResponseData))
                         {
-                            MessageUtil.SetMessage(param, LibraryMessage.Message.Enum.EmrSign__KySoThatBai);
+                            //vCong 63027: dien ly do VinHSM tra ve vao "Ky so that bai. {0}" de may tram hien duoc nguyen nhan
+                            string reason = rs != null && !string.IsNullOrWhiteSpace(rs.ErrorMessage) ? rs.ErrorMessage : vinHsmSigner.LastErrorMessage;
+                            if (string.IsNullOrWhiteSpace(reason) && rs != null) reason = rs.Message;
+                            if (string.IsNullOrWhiteSpace(reason)) reason = "VinHSM không trả dữ liệu ký";
+                            LogSystem.Error("SignXmlBhxh that bai: " + reason);
+                            MessageUtil.SetMessage(param, LibraryMessage.Message.Enum.EmrSign__KySoThatBai, reason);
                             return false;
                         }
                         recentSignedData = rs.ResponseData;
