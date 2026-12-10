@@ -75,6 +75,7 @@ namespace EMR.BusinessManager.BusinessBO.EmrFlow.Delete
                 valid = valid && IsNotNull(this.entity);
                 valid = valid && EmrFlowCheckVerifyId.Verify(param, this.entity.ID, ref raw);
                 valid = valid && EmrFlowCheckVerifyIsUnlock.Verify(param, raw);
+                valid = valid && EmrFlowCheckVerifyIsCreator.Verify(param, raw);
 
                 if (valid)
                 {
