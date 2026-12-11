@@ -43,7 +43,7 @@ Tổng cộng **12 API**, nhiều nhất trong các controller:
 3. **Batch operations**: CreateList, UpdateList, DeleteList cho xử lý hàng loạt
 4. **GetView**: Đọc từ V_EMR_FLOW (view có thêm BUSINESS_CODE, BUSINESS_NAME)
 5. **NUM_ORDER unique per BUSINESS**: Thứ tự bước phải duy nhất trong cùng 1 nghiệp vụ
-6. **Constraint check**: Không cho xóa cứng flow đang có EMR_SIGNER_FLOW hoặc EMR_SIGN
+6. **Constraint check**: Không cho xóa cứng flow đang có EMR_SIGNER_FLOW hoặc EMR_SIGN — từ việc 34483, API Delete chuyển sang **xóa mềm** (IS_DELETE = 1, IS_ACTIVE = 0) cho flow này thay vì báo lỗi (mục 5.8)
 7. **Signing permission validation**: Kiểm tra quyền ký phức tạp (phòng, loại phòng, ký song song)
 
 ---
@@ -284,11 +284,23 @@ Giống Create nhưng:
 
 **Cách gọi**: `POST api/EmrFlow/Delete` với body `{ "ApiData": 123 }`
 
-Delete truyền `long` trực tiếp xuống Manager → Manager gọi Truncate.
+Delete truyền `long` trực tiếp xuống Manager → Manager gọi Truncate (`EmrFlowTruncateBehaviorId`).
+
+**Từ việc 34483 (11/12/2026)** — `EmrFlowTruncateBehaviorId`:
+
+| Flow | Kết quả |
+|---|---|
+| Không tồn tại / đang khóa (IS_ACTIVE = 0) | Báo lỗi như cũ (`Common__KXDDDuLieuCanXuLy` / `Common__DuLieuDangBiKhoa`) |
+| Không có EMR_SIGNER_FLOW, không có EMR_SIGN tham chiếu | **TRUNCATE** (xóa cứng) như cũ |
+| Có EMR_SIGNER_FLOW hoặc EMR_SIGN tham chiếu (`EmrFlowCheckVerifyConstraint` = false) | **Xóa mềm**: `IS_DELETE = 1`, `IS_ACTIVE = 0` (`EmrFlowDAO.Update`), trả `true`. Giữ EMR_SIGNER_FLOW và EMR_SIGN: văn bản đang chờ ký theo flow này vẫn ký tiếp được (`EmrFlowCheckVerifyIsAllowSign` đọc V_EMR_SIGNER_FLOW theo FLOW_ID) |
+
+Flow đã xóa mềm bị ẩn khỏi `Get` / `GetView`: `EmrFlowFilterQuery` và `EmrFlowViewFilterQuery` mặc định thêm điều kiện `IS_DELETE` null hoặc ≠ 1 khi filter **không** có `ID` / `IDs`. Nhờ đó flow đã xóa không hiện ở màn Thứ tự ký, thư viện ký, không được dùng khi tạo văn bản theo BUSINESS_CODE (`GetFlowByBusiness`), và không tính khi kiểm tra trùng NUM_ORDER (`EmrFlowCheckVerifyExistsNumOrder`). Lọc theo `ID` / `IDs` vẫn trả bản ghi đã xóa.
 
 ### 5.9. DELETE LIST - Xóa nhiều flow (batch)
 
 **Cách gọi**: `POST api/EmrFlow/DeleteList` với body `{ "ApiData": [1, 2, 3] }`
+
+DeleteList (`EmrFlowTruncateBehaviorListId`) **không đổi** ở việc 34483: vẫn chỉ xóa cứng, flow có tham chiếu thì báo lỗi ràng buộc.
 
 ---
 
@@ -328,6 +340,7 @@ Delete truyền `long` trực tiếp xuống Manager → Manager gọi Truncate.
 ║    ✓ Không có EMR_SIGN tham chiếu        (CheckVerifyConstraint)            ║
 ║        ▼                                                                     ║
 ║    ✅ OK → TRUNCATE (xóa cứng)                                               ║
+║    (34483) DELETE 1 flow có tham chiếu → XÓA MỀM IS_DELETE=1, IS_ACTIVE=0    ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║  LOCK: ✓ tồn tại + IS_ACTIVE == 1 → IS_ACTIVE = 0                          ║
 ║  UNLOCK: ✓ tồn tại + IS_ACTIVE == 0 → IS_ACTIVE = 1                        ║
@@ -560,7 +573,7 @@ Cả 2 field đều **phải có giá trị**.
 Trong cùng 1 nghiệp vụ (BUSINESS_ID), **không được có 2 flow cùng NUM_ORDER**. Ví dụ: Nghiệp vụ 10 không thể có 2 flow cùng NUM_ORDER = 1.
 
 ### Quy tắc 3: Constraint check trước khi xóa cứng
-Không cho Truncate flow nếu đang có **EMR_SIGNER_FLOW** hoặc **EMR_SIGN** tham chiếu. Phải xóa người ký và lượt ký trước.
+Không cho Truncate flow nếu đang có **EMR_SIGNER_FLOW** hoặc **EMR_SIGN** tham chiếu. Từ việc 34483, API **Delete** (1 flow) với flow như vậy sẽ xóa mềm (IS_DELETE = 1, IS_ACTIVE = 0) thay vì báo lỗi; **DeleteList** vẫn báo lỗi như cũ.
 
 ### Quy tắc 4: CreateTemp / UpdateTemp copy người ký
 - **CreateTemp**: Tạo flow + copy **toàn bộ** người ký từ flow tạm
@@ -587,6 +600,7 @@ CreateList, UpdateList, DeleteList: nếu 1 item fail → **rollback tất cả*
 ### Lỗi 3: Delete bị từ chối dù bản ghi mở khóa
 **Nguyên nhân**: Flow đang có EMR_SIGNER_FLOW hoặc EMR_SIGN tham chiếu (constraint).
 **Cách sửa**: Xóa người ký (SIGNER_FLOW) và lượt ký (SIGN) của flow trước, rồi mới xóa flow.
+**Từ việc 34483**: API Delete không còn báo lỗi này — flow có tham chiếu được xóa mềm. Lỗi chỉ còn ở DeleteList.
 
 ### Lỗi 4: UpdateTemp thêm người ký trùng
 **Nguyên nhân**: Không xảy ra - UpdateTemp chỉ thêm người ký **chưa có**. Nếu signer đã gán cho flow → bỏ qua.
