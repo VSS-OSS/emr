@@ -74,6 +74,7 @@ namespace EMR.BusinessManager.BusinessBO.EmrBusiness.Delete
                 valid = valid && IsNotNullOrEmpty(this.entity);
                 valid = valid && EmrBusinessCheckVerifyId.Verify(param, this.entity.Select(s => s.ID).ToList(), ref listRaw);
                 valid = valid && EmrBusinessCheckVerifyIsUnlock.Verify(param, listRaw);
+                valid = valid && EmrBusinessCheckVerifyIsCreator.Verify(param, listRaw);
                 if (valid)
                 {
                     AutoMapper.Mapper.CreateMap<EMR_BUSINESS, EMR_BUSINESS>();
