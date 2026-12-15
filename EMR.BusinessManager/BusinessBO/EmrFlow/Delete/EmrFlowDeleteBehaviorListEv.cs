@@ -74,6 +74,7 @@ namespace EMR.BusinessManager.BusinessBO.EmrFlow.Delete
                 valid = valid && IsNotNullOrEmpty(this.entity);
                 valid = valid && EmrFlowCheckVerifyId.Verify(param, this.entity.Select(s => s.ID).ToList(), ref listRaw);
                 valid = valid && EmrFlowCheckVerifyIsUnlock.Verify(param, listRaw);
+                valid = valid && EmrFlowCheckVerifyIsCreator.Verify(param, listRaw);
                 if (valid)
                 {
                     AutoMapper.Mapper.CreateMap<EMR_FLOW, EMR_FLOW>();
