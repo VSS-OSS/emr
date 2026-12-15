@@ -493,6 +493,29 @@ namespace EMR.GetManager.GetDocumentBO.EmrDocument.V
             return search;
         }
 
+        /// <summary>
+        /// Điều kiện lọc theo trạng thái lưu trữ của bệnh án, dùng chung cho EmrDocument/GetView
+        /// (cả nhánh thường lẫn nhánh NEXT_SIGNER__EXACT) và EmrDocument/GetCount.
+        ///
+        /// Bệnh án đã lưu trữ (STORE_TIME IS NOT NULL) vẫn được coi là "chưa lưu trữ" đối với loại văn bản
+        /// cho phép tạo/sửa/ký khi bệnh án đã lưu trữ (EMR_DOCUMENT_TYPE.IS_ALLOW_EDIT_WHEN_STORED = 1),
+        /// đồng bộ với nghiệp vụ ký EmrTreatmentCheckVerifyHasStoreWithKeyConfig.
+        ///
+        /// Chỉ ghép tên cột và literal "1" cố định -> không có nguy cơ SQL injection.
+        /// </summary>
+        /// <param name="storeTimeCol">Cột STORE_TIME, vd "STORE_TIME" hoặc "D.STORE_TIME"</param>
+        /// <param name="docTypeCol">Cột DOCUMENT_TYPE_ID, vd "DOCUMENT_TYPE_ID" hoặc "D.DOCUMENT_TYPE_ID"</param>
+        /// <param name="stored">true: lấy văn bản của bệnh án đã lưu trữ (và loại KHÔNG được ngoại lệ);
+        /// false: lấy văn bản của bệnh án chưa lưu trữ hoặc loại được ngoại lệ</param>
+        internal static string BuildStoreTimeCondition(string storeTimeCol, string docTypeCol, bool stored)
+        {
+            string allowEditWhenStored = "EXISTS (SELECT 1 FROM EMR_DOCUMENT_TYPE DT WHERE DT.ID = " + docTypeCol
+                + " AND DT.IS_ALLOW_EDIT_WHEN_STORED = 1)";
+            return stored
+                ? "(" + storeTimeCol + " IS NOT NULL AND NOT " + allowEditWhenStored + ")"
+                : "(" + storeTimeCol + " IS NULL OR " + allowEditWhenStored + ")";
+        }
+
         internal EMR.DAO.Sql.SqlBuildResult ToQueryBuild()
         {
             var r = new EMR.DAO.Sql.SqlBuildResult();
@@ -581,8 +604,12 @@ namespace EMR.GetManager.GetDocumentBO.EmrDocument.V
                     if (this.IS_REJECTER_NOT_NULL.HasValue)
                         r.Conditions.Add(this.IS_REJECTER_NOT_NULL.Value ? "REJECTER IS NOT NULL" : "REJECTER IS NULL");
 
+                    // TK-339 (BV Bạch Mai): loại văn bản có IS_ALLOW_EDIT_WHEN_STORED = 1 được tạo/sửa/ký khi
+                    // bệnh án đã lưu trữ, nên phải HIỆN ở mọi danh sách lọc theo lưu trữ (tab Đã ký, Từ chối ký
+                    // của Văn bản tôi ký, Danh sách văn bản của người tạo...), không chỉ tab Chờ ký.
+                    // Dùng chung điều kiện với nhánh NEXT_SIGNER__EXACT và EmrDocument/GetCount.
                     if (this.IS_STORE_TIME_NOT_NULL.HasValue)
-                        r.Conditions.Add(this.IS_STORE_TIME_NOT_NULL.Value ? "STORE_TIME IS NOT NULL" : "STORE_TIME IS NULL");
+                        r.Conditions.Add(BuildStoreTimeCondition("STORE_TIME", "DOCUMENT_TYPE_ID", this.IS_STORE_TIME_NOT_NULL.Value));
 
                     if (this.IS_DELETE.HasValue)
                         r.Conditions.Add(this.IS_DELETE.Value
