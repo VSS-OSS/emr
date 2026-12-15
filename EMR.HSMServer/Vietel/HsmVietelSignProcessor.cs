@@ -144,7 +144,7 @@ namespace EMR.HSMServer.Vietel
 
                 this.hSMData.signHashData.hashData = new List<string> { hashData };
                 this.hSMData.signHashData.userID = hSMData.HsmUserCode;
-                this.hSMData.signHashData.documents = new List<Document> { GetCurrentDocument() };
+                this.hSMData.signHashData.documents = new List<Document> { documents[stt] };
                 try
                 {
                     rs = this.signProcessor.SignHash(hSMData.signHashData, jsonAuthen, UpdateAuthen);
@@ -204,7 +204,7 @@ namespace EMR.HSMServer.Vietel
 
                 this.hSMData.signHashData.hashData = new List<string> { hashData };
                 this.hSMData.signHashData.userID = hSMData.HsmUserCode;
-                this.hSMData.signHashData.documents = new List<Document> { GetCurrentDocument() };
+                this.hSMData.signHashData.documents = new List<Document> { documents[stt] };
                 try
                 {
                     rs = this.signProcessor.SignHashBySavedSession(hSMData.signHashData, session.AUTHORIZE_INFO, UpdateAuthen);
@@ -218,27 +218,6 @@ namespace EMR.HSMServer.Vietel
                 stt++;
             }
             return rs;
-        }
-
-        /// <summary>
-        /// Văn bản gửi kèm yêu cầu ký sang Viettel.
-        /// Ưu tiên văn bản người gọi đang ký (HSMData.CurrentDocument). Không có thì lấy theo thứ tự ký,
-        /// nhưng KHÔNG vượt quá danh sách: ký duyệt hồ sơ ký tất cả các trang nên SignHash được gọi
-        /// 1 lần/trang, số lần ký có thể lớn hơn số văn bản (trước đây ném ArgumentOutOfRangeException).
-        /// </summary>
-        private Document GetCurrentDocument()
-        {
-            if (hSMData.CurrentDocument != null)
-            {
-                return hSMData.CurrentDocument;
-            }
-
-            if (documents == null || documents.Count == 0)
-            {
-                return null;
-            }
-
-            return documents[Math.Min(stt, documents.Count - 1)];
         }
 
         private void UpdateAuthen(string jsonData, long? expireDate, bool isDelete)

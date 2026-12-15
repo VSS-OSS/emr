@@ -8,12 +8,3 @@ khoa-rieng.txt
 # San pham build
 bin/
 obj/
-
-# File cuc bo cua Visual Studio / log khi chay
-.vs/
-EMR.API/Logs/
-EMR.API/temp/
-EMR.API/EMR.API.csproj.user
-EMR.CheckBusiness/EMR.CheckBusiness.csproj.user
-EMR.GetManager/EMR.GetManager.csproj.user
-EMR.LibraryBug/EMR.LibraryBug.csproj.user

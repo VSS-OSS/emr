@@ -201,7 +201,6 @@
     <Compile Include="Controllers\EmrDocumentPairRuleControllerGet.cs" />
     <Compile Include="Controllers\EmrDocumentPairRuleControllerExtra.cs" />
     <Compile Include="Controllers\EmrDocumentScanedController.cs" />
-    <Compile Include="Controllers\EmrStorageMigrateController.cs" />
     <Compile Include="Controllers\EmrDocumentScanedControllerGet.cs" />
     <Compile Include="Controllers\EmrExamCategoryController.cs" />
     <Compile Include="Controllers\EmrExamCategoryControllerGet.cs" />
