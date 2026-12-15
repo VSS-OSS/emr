@@ -84,6 +84,12 @@ namespace EMR.GetManager.GetBusinessBO.EmrFlow.V
                 }
                 #endregion
 
+                // 34483: thứ tự ký đã xóa mềm không hiện ở danh sách; tra theo ID/IDs vẫn lấy được
+                if (!this.ID.HasValue && this.IDs == null)
+                {
+                    listExpression.Add(o => !o.IS_DELETE.HasValue || o.IS_DELETE.Value != 1);
+                }
+
                 if (this.BUSINESS_ID.HasValue)
                 {
                     listExpression.Add(o => o.BUSINESS_ID == this.BUSINESS_ID.Value);

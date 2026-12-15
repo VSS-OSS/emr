@@ -73,6 +73,19 @@ namespace EMR.BusinessManager.BusinessBO.EmrFlow.Truncate
                 valid = valid && IsNotNull(this.entity);
                 valid = valid && EmrFlowCheckVerifyId.Verify(param, this.entity, ref raw);
                 valid = valid && EmrFlowCheckVerifyIsUnlock.Verify(param, raw);
+                // 34483: thứ tự ký đã gán người ký (EMR_SIGNER_FLOW) hoặc đã dùng trong văn bản (EMR_SIGN) thì xóa mềm
+                // (IS_DELETE = 1, IS_ACTIVE = 0): giữ lịch sử ký, văn bản đang chờ ký theo thứ tự này vẫn ký tiếp được;
+                // chưa dùng thì xóa hẳn như cũ
+                if (valid && !EmrFlowCheckVerifyConstraint.Verify(new CommonParam(), raw.ID))
+                {
+                    raw.IS_ACTIVE = IMSys.DbConfig.EMR_RS.COMMON.IS_ACTIVE__FALSE;
+                    raw.IS_DELETE = 1;
+                    if (!DAOWorker.EmrFlowDAO.Update(raw))
+                    {
+                        throw new Exception("Xoa mem EMR_FLOW that bai");
+                    }
+                    return true;
+                }
                 valid = valid && EmrFlowCheckVerifyConstraint.Verify(param, raw.ID);
                 if (valid)
                 {
