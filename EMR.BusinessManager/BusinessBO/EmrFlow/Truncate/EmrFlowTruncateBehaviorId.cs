@@ -73,6 +73,8 @@ namespace EMR.BusinessManager.BusinessBO.EmrFlow.Truncate
                 valid = valid && IsNotNull(this.entity);
                 valid = valid && EmrFlowCheckVerifyId.Verify(param, this.entity, ref raw);
                 valid = valid && EmrFlowCheckVerifyIsUnlock.Verify(param, raw);
+                // TK-328: api/EmrFlow/Delete chạy vào nhánh này - chỉ người tạo được xóa (kiểm tra trước cả xóa mềm 34483)
+                valid = valid && EmrFlowCheckVerifyIsCreator.Verify(param, raw);
                 // 34483: thứ tự ký đã gán người ký (EMR_SIGNER_FLOW) hoặc đã dùng trong văn bản (EMR_SIGN) thì xóa mềm
                 // (IS_DELETE = 1, IS_ACTIVE = 0): giữ lịch sử ký, văn bản đang chờ ký theo thứ tự này vẫn ký tiếp được;
                 // chưa dùng thì xóa hẳn như cũ
