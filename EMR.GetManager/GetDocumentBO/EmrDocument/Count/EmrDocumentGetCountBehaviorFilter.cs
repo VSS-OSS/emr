@@ -77,11 +77,9 @@ namespace EMR.GetManager.GetDocumentBO.EmrDocument.Count
                     if (this.filter.IS_STORE_TIME_NOT_NULL.HasValue)
                     {
                         joinFilter = " LEFT JOIN EMR_TREATMENT TREA ON DOC.TREATMENT_ID = TREA.ID";
-                        string allowEditWhenStored = " EXISTS (SELECT 1 FROM EMR_DOCUMENT_TYPE DT"
-                            + " WHERE DT.ID = DOC.DOCUMENT_TYPE_ID AND DT.IS_ALLOW_EDIT_WHEN_STORED = 1) ";
-                        addFilter += this.filter.IS_STORE_TIME_NOT_NULL.Value
-                            ? " AND (TREA.STORE_TIME IS NOT NULL AND NOT" + allowEditWhenStored + ")"
-                            : " AND (TREA.STORE_TIME IS NULL OR" + allowEditWhenStored + ")";
+                        // TK-339: một chỗ định nghĩa duy nhất, xem EmrDocumentViewFilterQuery.BuildStoreTimeCondition.
+                        addFilter += " AND " + V.EmrDocumentViewFilterQuery.BuildStoreTimeCondition(
+                            "TREA.STORE_TIME", "DOC.DOCUMENT_TYPE_ID", this.filter.IS_STORE_TIME_NOT_NULL.Value);
                     }
                     #endregion
 
