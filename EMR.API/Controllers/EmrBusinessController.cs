@@ -135,6 +135,30 @@ namespace EMR.API.Controllers
         }
 
         [HttpPost]
+        [ActionName("DeleteList")]
+        public ApiResult DeleteList(ApiParam<List<long>> param)
+        {
+            try
+            {
+                ApiResultObject<bool> result = new ApiResultObject<bool>(false, false);
+                if (param != null)
+                {
+                    if (param.CommonParam == null) param.CommonParam = new CommonParam();
+                    this.commonParam = param.CommonParam;
+                    ManagerContainer managerContainer = new ManagerContainer(typeof(EmrBusinessManager), "Delete", new object[] { param.CommonParam }, new object[] { param.ApiData });
+                    bool resultData = managerContainer.Run<bool>();
+                    result = PackResult<bool>(resultData);
+                }
+                return new ApiResult(result, this.ActionContext);
+            }
+            catch (Exception ex)
+            {
+                Inventec.Common.Logging.LogSystem.Error(ex);
+                return null;
+            }
+        }
+
+        [HttpPost]
         [ActionName("CreateBySdo")]
         public ApiResult CreateBySdo(ApiParam<EmrBusinessCreateSDO> param)
         {
