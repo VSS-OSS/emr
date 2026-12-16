@@ -14,5 +14,6 @@ namespace EMR.URI
         public const string LOCK = "api/EmrBusiness/Lock";
         public const string UNLOCK = "api/EmrBusiness/Unlock";
         public const string DELETE = "api/EmrBusiness/Delete";
+        public const string DELETE_LIST = "api/EmrBusiness/DeleteList";
     }
 }

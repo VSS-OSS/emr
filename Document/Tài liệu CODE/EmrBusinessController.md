@@ -772,6 +772,9 @@ Client          Controller       ManagerCtn    Manager       DocBizObj     Valid
 | 5 | Lock | **POST** | `api/EmrBusiness/Lock` | JSON: `EMR_BUSINESS` (cần ID) | `EMR_BUSINESS` đã khóa |
 | 6 | Unlock | **POST** | `api/EmrBusiness/Unlock` | JSON: `EMR_BUSINESS` (cần ID) | `EMR_BUSINESS` đã mở khóa |
 | 7 | Delete | **POST** | `api/EmrBusiness/Delete` | JSON: `long` (ID bản ghi) | `true` / `false` |
+| 8 | DeleteList | **POST** | `api/EmrBusiness/DeleteList` | JSON: `List<long>` (IDs) | `true` / `false` |
+
+> TK-328: `Delete` và `DeleteList` chỉ cho **người tạo** (`CREATOR` = tài khoản đăng nhập) xóa — kiểm tra `EmrBusinessCheckVerifyIsCreator` đặt trong `Truncate/EmrBusinessTruncateBehaviorId` và `...ListId` (nhánh mà `EmrBusinessManager.Delete` thực sự gọi).
 
 ---
 

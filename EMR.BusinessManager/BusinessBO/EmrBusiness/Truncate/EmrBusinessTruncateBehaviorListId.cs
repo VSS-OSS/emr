@@ -73,6 +73,8 @@ namespace EMR.BusinessManager.BusinessBO.EmrBusiness.Truncate
                 valid = valid && IsNotNullOrEmpty(this.entity);
                 valid = valid && EmrBusinessCheckVerifyId.Verify(param, this.entity, ref listRaw);
                 valid = valid && EmrBusinessCheckVerifyIsUnlock.Verify(param, listRaw);
+                // TK-328: api/EmrBusiness/DeleteList chạy vào nhánh này - chỉ người tạo được xóa
+                valid = valid && EmrBusinessCheckVerifyIsCreator.Verify(param, listRaw);
                 valid = valid && EmrBusinessCheckVerifyConstraint.Verify(param, this.entity);
                 if (valid)
                 {
