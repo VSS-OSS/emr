@@ -41,6 +41,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EMR.EFMODEL", "EMR.EFMODEL\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EMR.FileStorage", "EMR.FileStorage\EMR.FileStorage.csproj", "{45A55289-F3BD-4872-9C69-9E8F898F8397}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EMR.StorageMigrator", "EMR.StorageMigrator\EMR.StorageMigrator.csproj", "{6E2A7C51-3B8D-4F0E-9A61-2C5D8E7B4A19}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -127,6 +129,10 @@ Global
 		{45A55289-F3BD-4872-9C69-9E8F898F8397}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{45A55289-F3BD-4872-9C69-9E8F898F8397}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{45A55289-F3BD-4872-9C69-9E8F898F8397}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E2A7C51-3B8D-4F0E-9A61-2C5D8E7B4A19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E2A7C51-3B8D-4F0E-9A61-2C5D8E7B4A19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E2A7C51-3B8D-4F0E-9A61-2C5D8E7B4A19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E2A7C51-3B8D-4F0E-9A61-2C5D8E7B4A19}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
