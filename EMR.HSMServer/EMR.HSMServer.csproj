@@ -34,10 +34,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\RELEASE\Library packages\Portable.BouncyCastle.1.8.5\lib\net40\BouncyCastle.Crypto.dll</HintPath>
     </Reference>
-    <Reference Include="EMR.EFMODEL, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\RELEASE\EMR\EMR.EFMODEL.dll</HintPath>
-    </Reference>
     <Reference Include="Inventec.Backend.MANAGER">
       <HintPath>..\..\..\RELEASE\Inventec.Backend\Inventec.Backend.MANAGER\Inventec.Backend.MANAGER.dll</HintPath>
     </Reference>
@@ -128,6 +124,10 @@
     <ProjectReference Include="..\EMR.ConfigManager\EMR.ConfigManager.csproj">
       <Project>{a51dac80-0bc7-4907-9458-a2e2253a660d}</Project>
       <Name>EMR.ConfigManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.EFMODEL\EMR.EFMODEL.csproj">
+      <Project>{9c9c745c-8896-465e-ba16-8ad5b0cab344}</Project>
+      <Name>EMR.EFMODEL</Name>
     </ProjectReference>
     <ProjectReference Include="..\EMR.GetManager\EMR.GetManager.csproj">
       <Project>{d935baff-ec6c-4923-8b98-f6ea0f034650}</Project>

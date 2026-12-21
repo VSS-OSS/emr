@@ -39,9 +39,6 @@
     <Reference Include="AutoMapper">
       <HintPath>..\packages\AutoMapper.dll</HintPath>
     </Reference>
-    <Reference Include="EMR.EFMODEL">
-      <HintPath>..\..\..\RELEASE\EMR\EMR.EFMODEL.dll</HintPath>
-    </Reference>
     <Reference Include="Inventec.Backend.MANAGER">
       <HintPath>..\..\..\RELEASE\Inventec.Backend\Inventec.Backend.MANAGER\Inventec.Backend.MANAGER.dll</HintPath>
     </Reference>
@@ -387,6 +384,10 @@
     <ProjectReference Include="..\EMR.DAO\EMR.DAO.csproj">
       <Project>{32cad909-6581-436c-b287-fac52624f9dc}</Project>
       <Name>EMR.DAO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EMR.EFMODEL\EMR.EFMODEL.csproj">
+      <Project>{9c9c745c-8896-465e-ba16-8ad5b0cab344}</Project>
+      <Name>EMR.EFMODEL</Name>
     </ProjectReference>
     <ProjectReference Include="..\EMR.Filter\EMR.Filter.csproj">
       <Project>{6c481dc3-9c56-46bf-b07a-3106ce700ae1}</Project>
